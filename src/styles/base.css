@@ -1,1 +1,160 @@
 /* Shared by every page: colours, type, buttons, menu and footer. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #160309);
+  --ink: light-dark(#22050f, #fdeef2);
+  --soft: light-dark(#6b4653, #d9b3c0);
+  --dim: light-dark(#ece3e6, #2f1b22); /* faded yarn and empty bars */
+  --line: light-dark(#d9c8ce, #5a3040);
+  --panel-bg: light-dark(#fbe3e9, #3a0c1d);
+  --accent: light-dark(#80203f, #e798ab);
+  --deep: #5c0f2c; /* menu, footer and main buttons, always with white text */
+  --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 Barlow, system-ui, sans-serif;
+}
+h2, h3 { margin: 0; font: 700 1.6rem/1.1 var(--display) }
+p { margin: 0; max-width: 65ch }
+ul, ol { margin: 0; padding: 0; list-style: none }
+a { color: inherit }
+canvas { display: block; width: 100% }
+button, select, input { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid light-dark(#1b6fb0, #7bb6e6); outline-offset: 2px }
+
+/* Read by screen readers, not shown */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap { max-width: 1152px; margin-inline: auto; padding-inline: 16px }
+.status { padding-block: 32px }
+.lead { font-size: 1.2rem; line-height: 1.4 }
+.note { padding-top: 8px; font-size: .9rem; color: var(--soft) }
+
+/* Buttons */
+.plain {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px }
+.actions button, .actions select, .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  font-weight: 600;
+}
+.actions button:disabled { opacity: .45; cursor: default }
+.button { text-decoration: none }
+.actions .main { border-color: var(--deep); background: var(--deep); color: #fff }
+
+/* Menu and footer */
+.menu, footer { background: var(--deep); color: #fff }
+.menu .wrap { display: flex; gap: clamp(18px, 6vw, 28px) }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-block: 4px solid transparent;
+  font: 600 1.08rem var(--display);
+  text-decoration: none;
+}
+.menu a[aria-current] { border-bottom-color: #fff }
+.menu a:hover { text-decoration: underline; text-underline-offset: 4px }
+.menu a:focus-visible, footer a:focus-visible { outline-color: #fff }
+footer { padding-block: 32px }
+footer .wrap { display: grid; gap: 8px }
+
+/* The sign for a trophy */
+.diamond {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px 0 3px;
+  border: 1px solid var(--ink);
+  background: #e0a800;
+  transform: rotate(45deg);
+}
+
+/* Rows of name, bar and number */
+.top button, .top a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 1.05rem var(--display);
+  text-align: start;
+  text-decoration: none;
+}
+.top :is(button, a) > span:first-child { flex: none; width: 7.4em }
+.top :is(button, a):hover > span:first-child { text-decoration: underline }
+.top b { flex: none; width: 3.2em; text-align: right; font-variant-numeric: tabular-nums }
+.bar { flex: 1 }
+.bar i { display: block; height: 24px }
+
+/* Large numbers with a label above */
+.figures { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 }
+.figures dt { font-size: .92rem; color: var(--soft) }
+.figures dd { margin: 0; font: 700 2.1rem/1.1 var(--display) }
+
+/* Scores, coloured by result. The words beside them say who won. */
+b.won, b.drawn, b.lost {
+  min-width: 3em;
+  padding: 4px 6px;
+  font: 700 1.1rem var(--display);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+b.won { background: #abd0f1; color: #22050f }
+b.drawn { background: var(--dim) }
+b.lost { background: #80203f; color: #fff }
+
+/* Matches to remember, each a link to the scarf */
+.key-matches a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.key-matches a:hover span { text-decoration: underline; text-underline-offset: 3px }
+.key-matches small { display: block; font-size: .86rem; color: var(--soft) }
+.key-matches em { grid-column: 2; font-style: normal; font-weight: 600 }
+
+@media (min-width: 960px) {
+  .key-matches a { grid-template-columns: auto 18em 1fr }
+  .key-matches em { grid-column: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
+}
