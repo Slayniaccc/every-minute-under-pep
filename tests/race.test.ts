@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from "vitest";
-import { loadData } from "../src/data";
-import { costlyWins, table } from "../src/race";
-import type { Data } from "../src/types";
+import { loadData } from "../src/lib/data";
+import { costlyWins, table } from "../src/lib/race";
+import type { Data } from "../src/lib/types";
 import { serveFiles } from "./files";
 
 let d: Data;

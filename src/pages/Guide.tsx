@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { FULL_MATCH, formatDate, plural } from "./data";
-import { YARN, stretches } from "./scarf";
-import type { Data, Highlight, Match } from "./types";
+import { FULL_MATCH, formatDate, plural } from "../lib/data";
+import { YARN, stretches } from "../lib/scarf";
+import type { Data, Highlight, Match } from "../lib/types";
 
 /** What each colour means, with who arrived in it. Pressing one lights it up on the scarf. */
 export function ColourKey({ data, highlight, show }: { data: Data; highlight: Highlight; show: (h: Highlight) => void }) {

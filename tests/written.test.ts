@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { CHAPTERS } from "../src/chapters";
-import { cupRuns, cupScore } from "../src/cups";
-import { firstTeamShare, formatDate, lastOfSeason, loadData, outcome, percent } from "../src/data";
-import { table } from "../src/race";
-import { buildStory } from "../src/story";
-import type { CupId, Data, Stop } from "../src/types";
+import { CHAPTERS } from "../src/lib/chapters";
+import { cupRuns, cupScore } from "../src/lib/cups";
+import { firstTeamShare, formatDate, lastOfSeason, loadData, outcome, percent } from "../src/lib/data";
+import { table } from "../src/lib/race";
+import { buildStory } from "../src/story/story";
+import type { CupId, Data, Stop } from "../src/lib/types";
 import { serveFiles } from "./files";
 
 // The seasons and the story are written by hand, so work their figures out again from the data.

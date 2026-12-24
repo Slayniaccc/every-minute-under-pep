@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { cupText } from "./cups";
+import { cupText } from "../lib/cups";
 import {
   describe, firstTeamShare, formatDate, number, percent, place, plural, seasonLink, together,
-} from "./data";
+} from "../lib/data";
 import { ColourKey, HowToRead } from "./Guide";
-import { useRedraw } from "./hooks";
-import { momentsAt } from "./moments";
-import { arrival, departure, moveText, role } from "./profiles";
-import { GUTTER, PAIR, ROW, YARN, bandAt, drawScarf, matchAt, rowTop, scarfHeight, stretches, yarnOf } from "./scarf";
-import { ShareDialog } from "./share";
-import { buildStory } from "./story";
-import { Icon, StoryPanel } from "./StoryPanel";
-import type { Data, Highlight, Match, Picked, Player, Profile } from "./types";
-import { useStory } from "./useStory";
+import { useRedraw } from "../lib/hooks";
+import { momentsAt } from "../lib/moments";
+import { arrival, departure, moveText, role } from "../lib/profiles";
+import { GUTTER, PAIR, ROW, YARN, bandAt, drawScarf, matchAt, rowTop, scarfHeight, stretches, yarnOf } from "../lib/scarf";
+import { ShareDialog } from "../story/share";
+import { buildStory } from "../story/story";
+import { Icon, StoryPanel } from "../story/StoryPanel";
+import type { Data, Highlight, Match, Picked, Player, Profile } from "../lib/types";
+import { useStory } from "../story/useStory";
 
 type Show = (h: Highlight) => void;
 type GoTo = (match: number) => void;

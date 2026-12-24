@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { cupRuns, cupScorers, cupTotal, everything } from "../src/cups";
-import { movesIn } from "../src/profiles";
-import type { CupMatch, Data, Match, Player, Profile } from "../src/types";
+import { cupRuns, cupScorers, cupTotal, everything } from "../src/lib/cups";
+import { movesIn } from "../src/lib/profiles";
+import type { CupMatch, Data, Match, Player, Profile } from "../src/lib/types";
 
 // cup-players.json and profiles.json aren't on GitHub, so this made-up data tests what reads them there.
 

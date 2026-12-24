@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { formatDate, ordinal, plural, seasonLink } from "./data";
-import { compare, costlyWins, table } from "./race";
-import type { LeagueSeason, Result, Row } from "./types";
+import { formatDate, ordinal, plural, seasonLink } from "../lib/data";
+import { compare, costlyWins, table } from "../lib/race";
+import type { LeagueSeason, Result, Row } from "../lib/types";
 
 const MOST_GOALS = 15;
 

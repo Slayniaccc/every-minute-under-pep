@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Stop, Story } from "./types";
+import type { Stop, Story } from "../lib/types";
 
 const LINES = { back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", play: "M8 5v14l11-7z", pause: "M8 5v14M16 5v14" };
 

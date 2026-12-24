@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import type { Highlight, Stop, Story } from "./types";
+import type { Highlight, Stop, Story } from "../lib/types";
 
 const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"];
 const QUIET = 300; // ms without a wheel event before the next one counts as a new scroll

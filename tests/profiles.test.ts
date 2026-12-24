@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { loadData } from "../src/data";
-import { ageOn, arrival, departure, fee, feeSize, moveDate, movesIn, moveText, role, shortArrival } from "../src/profiles";
-import type { Data, Move, Profile } from "../src/types";
+import { loadData } from "../src/lib/data";
+import { ageOn, arrival, departure, fee, feeSize, moveDate, movesIn, moveText, role, shortArrival } from "../src/lib/profiles";
+import type { Data, Move, Profile } from "../src/lib/types";
 import { hasLocalFiles, serveFiles } from "./files";
 
 const signed: Move = { date: "2010-07-24", type: "signed", club: "Lazio", eur: 23.86 };

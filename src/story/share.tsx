@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { formatDate, plural, together } from "./data";
-import { drawStrip, mix, YARN } from "./scarf";
-import type { Data, Picked } from "./types";
+import { formatDate, plural, together } from "../lib/data";
+import { drawStrip, mix, YARN } from "../lib/scarf";
+import type { Data, Picked } from "../lib/types";
 
 const WIDTH = 1080, HEIGHT = 1350, MARGIN = 72;
 const STRIP = { x: MARGIN, y: 290, width: WIDTH - 2 * MARGIN, row: 2 };

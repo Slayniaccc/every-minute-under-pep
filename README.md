@@ -39,19 +39,22 @@ GitHub runs the build and tests on every push and pull request.
 It uses React, TypeScript, Vite and plain CSS. In `src/`:
 
 - `App.tsx`: reads the address, loads the data, and shows the title, menu, page and footer.
-- `ScarfPage.tsx`: the scarf, its needle and the match panel. `Guide.tsx` is the colour key and how to read a row.
-- `SeasonPage.tsx`, `PlayersPage.tsx`, `PlayerPage.tsx`, `RacePage.tsx`: the other pages.
-- `scarf.ts`: the yarn colours, the scarf's measurements, and the canvas drawing for the scarf and knitted titles.
-- `hooks.ts`: draws a canvas again when its width or the theme changes.
-- `data.ts`: loads the data and works out each player's totals, longest run and link name.
-- `cups.ts`: cup runs, and each player's matches and goals in every competition.
-- `profiles.ts`: positions, ages and transfers in words.
-- `moments.ts`: hat-tricks, debuts, goodbyes, title days and trophies, worked out from the data.
-- `race.ts`: the league table, and the wins that decided the title.
-- `chapters.ts`: the words for each season.
-- `story.ts`, `useStory.ts`, `StoryPanel.tsx`: the story's stops, its travel and its controls.
-- `share.tsx`: the picture and the share window.
-- `types.ts`: the shapes that more than one file uses.
+- `pages/`
+  - `ScarfPage.tsx`: the scarf, its needle and the match panel. `Guide.tsx` is the colour key and how to read a row.
+  - `SeasonPage.tsx`, `PlayersPage.tsx`, `PlayerPage.tsx`, `RacePage.tsx`: the other pages.
+- `story/`
+  - `story.ts`, `useStory.ts`, `StoryPanel.tsx`: the story's stops, its travel and its controls.
+  - `share.tsx`: the picture and the share window.
+- `lib/`
+  - `scarf.ts`: the yarn colours, the scarf's measurements, and the canvas drawing for the scarf and knitted titles.
+  - `hooks.ts`: draws a canvas again when its width or the theme changes.
+  - `data.ts`: loads the data and works out each player's totals, longest run and link name.
+  - `cups.ts`: cup runs, and each player's matches and goals in every competition.
+  - `profiles.ts`: positions, ages and transfers in words.
+  - `moments.ts`: hat-tricks, debuts, goodbyes, title days and trophies, worked out from the data.
+  - `race.ts`: the league table, and the wins that decided the title.
+  - `chapters.ts`: the words for each season.
+  - `types.ts`: the shapes that more than one file uses.
 - `styles/`: `base.css` is for every page. The others are named after what they style.
 
 `tests/` checks the data and the sums against known facts, such as points and league places.

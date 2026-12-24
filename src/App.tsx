@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { loadData, loadFile, slugify } from "./data";
-import { useRedraw } from "./hooks";
-import { PlayerPage } from "./PlayerPage";
-import { PlayersPage } from "./PlayersPage";
-import { RacePage } from "./RacePage";
-import { drawTitle } from "./scarf";
-import { ScarfPage } from "./ScarfPage";
-import { SeasonPage, SeasonsPage } from "./SeasonPage";
-import type { Data, LeagueSeason } from "./types";
+import { loadData, loadFile, slugify } from "./lib/data";
+import { useRedraw } from "./lib/hooks";
+import { PlayerPage } from "./pages/PlayerPage";
+import { PlayersPage } from "./pages/PlayersPage";
+import { RacePage } from "./pages/RacePage";
+import { drawTitle } from "./lib/scarf";
+import { ScarfPage } from "./pages/ScarfPage";
+import { SeasonPage, SeasonsPage } from "./pages/SeasonPage";
+import type { Data, LeagueSeason } from "./lib/types";
 
 interface ScarfRoute { page: "scarf"; players: string; match: number | null }
 type Route =

@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
-import * as data from "../src/data";
-import type { Data, Player } from "../src/types";
+import * as data from "../src/lib/data";
+import type { Data, Player } from "../src/lib/types";
 import { serveFiles } from "./files";
 
 let d: Data;

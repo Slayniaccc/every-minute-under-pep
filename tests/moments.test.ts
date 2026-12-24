@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from "vitest";
-import { loadData } from "../src/data";
-import { momentsAt } from "../src/moments";
-import type { Data } from "../src/types";
+import { loadData } from "../src/lib/data";
+import { momentsAt } from "../src/lib/moments";
+import type { Data } from "../src/lib/types";
 import { hasLocalFiles, serveFiles } from "./files";
 
 let d: Data;

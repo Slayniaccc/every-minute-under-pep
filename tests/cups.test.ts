@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { CUPS, cupNote, cupRuns, cupScorers, cupText, cupTotal, cupWon, everything } from "../src/cups";
-import { loadData } from "../src/data";
-import type { CupId, CupMatch, Data } from "../src/types";
+import { CUPS, cupNote, cupRuns, cupScorers, cupText, cupTotal, cupWon, everything } from "../src/lib/cups";
+import { loadData } from "../src/lib/data";
+import type { CupId, CupMatch, Data } from "../src/lib/types";
 import { hasLocalFiles, serveFiles } from "./files";
 
 let d: Data;

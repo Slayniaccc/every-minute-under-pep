@@ -1,6 +1,6 @@
-import { firstTeamShare, formatDate, lastOfSeason, outcome, percent } from "./data";
-import { table } from "./race";
-import type { Data, Stop } from "./types";
+import { firstTeamShare, formatDate, lastOfSeason, outcome, percent } from "../lib/data";
+import { table } from "../lib/race";
+import type { Data, Stop } from "../lib/types";
 
 /** The 13 stops, oldest first. Figures written as words are checked against public/. */
 export function buildStory(d: Data): Stop[] {

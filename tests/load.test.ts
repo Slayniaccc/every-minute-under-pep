@@ -4,10 +4,10 @@ import { indexHtml, serveFiles } from "./files";
 const serverError = () => new Response("", { status: 500 });
 
 // Each test needs its own copy of data.ts, because it remembers the files it has loaded.
-let data: typeof import("../src/data");
+let data: typeof import("../src/lib/data");
 beforeEach(async () => {
   vi.resetModules();
-  data = await import("../src/data");
+  data = await import("../src/lib/data");
 });
 
 describe("without cup-players.json and profiles.json", () => {
@@ -22,8 +22,8 @@ describe("without cup-players.json and profiles.json", () => {
     expect(d.matches).toHaveLength(380);
     expect(d.cups).toHaveLength(213);
 
-    const { cupRuns, cupScorers, cupTotal, everything } = await import("../src/cups");
-    const { movesIn } = await import("../src/profiles");
+    const { cupRuns, cupScorers, cupTotal, everything } = await import("../src/lib/cups");
+    const { movesIn } = await import("../src/lib/profiles");
     const [id, player] = [...d.players][0];
     expect(cupTotal(d, id)).toEqual({ matches: 0, goals: 0 });
     expect(cupScorers(d, 6, "cl")).toEqual([]);

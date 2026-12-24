@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { CHAPTERS } from "./chapters";
-import { CUPS, cupNote, cupRuns, cupScore, cupScorers, cupWon, everything } from "./cups";
-import { describe, formatDate, number, ordinal, outcome, place, plural, seasonLink } from "./data";
-import { useRedraw } from "./hooks";
-import { momentsAt, places } from "./moments";
-import { fee, movesIn, role } from "./profiles";
-import { YARN } from "./scarf";
-import type { CupMatch, CupRun, Data, Match, MoveType, Player, PlayerTotal } from "./types";
+import { CHAPTERS } from "../lib/chapters";
+import { CUPS, cupNote, cupRuns, cupScore, cupScorers, cupWon, everything } from "../lib/cups";
+import { describe, formatDate, number, ordinal, outcome, place, plural, seasonLink } from "../lib/data";
+import { useRedraw } from "../lib/hooks";
+import { momentsAt, places } from "../lib/moments";
+import { fee, movesIn, role } from "../lib/profiles";
+import { YARN } from "../lib/scarf";
+import type { CupMatch, CupRun, Data, Match, MoveType, Player, PlayerTotal } from "../lib/types";
 
 const VENUE = { H: "home", A: "away", N: "neutral ground" };
 const matchLink = (i: number) => `#match-${i + 1}`;

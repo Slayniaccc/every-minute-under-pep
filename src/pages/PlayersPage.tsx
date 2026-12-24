@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { cupTotal } from "./cups";
-import { number, plural, slugify } from "./data";
-import { arrival, departure, fee, feeSize, movesIn, role, shortArrival } from "./profiles";
-import { YARN } from "./scarf";
-import type { Data, Move, Player, Profile } from "./types";
+import { cupTotal } from "../lib/cups";
+import { number, plural, slugify } from "../lib/data";
+import { arrival, departure, fee, feeSize, movesIn, role, shortArrival } from "../lib/profiles";
+import { YARN } from "../lib/scarf";
+import type { Data, Move, Player, Profile } from "../lib/types";
 
 /** Matches and goals are in every competition. */
 interface Person { player: Player; profile?: Profile; matches: number; goals: number }

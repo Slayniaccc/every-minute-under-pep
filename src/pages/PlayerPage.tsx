@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useRef, type ReactNode } from "react";
-import { CUPS, cupTotal } from "./cups";
-import { formatDate, number, outcome, percent, plural, seasonLink, together } from "./data";
-import { useRedraw } from "./hooks";
-import { ageOn, moveDate, moveText, role } from "./profiles";
-import { YARN, drawStrip, mix } from "./scarf";
-import type { Appearance, CupId, Data, Match, Move, Player, Profile, Total } from "./types";
+import { CUPS, cupTotal } from "../lib/cups";
+import { formatDate, number, outcome, percent, plural, seasonLink, together } from "../lib/data";
+import { useRedraw } from "../lib/hooks";
+import { ageOn, moveDate, moveText, role } from "../lib/profiles";
+import { YARN, drawStrip, mix } from "../lib/scarf";
+import type { Appearance, CupId, Data, Match, Move, Player, Profile, Total } from "../lib/types";
 
 const POSITION = { GK: "goalkeeper", DEF: "defender", MID: "midfielder", FWD: "forward" };
 const SEASON_MINUTES = 38 * 90;
