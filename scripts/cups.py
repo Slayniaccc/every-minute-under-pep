@@ -1,6 +1,6 @@
 """Makes cups.json: every Man City match outside the league under Pep Guardiola, 2016/17 to 2025/26. Results only: cup_players.py adds who played.
 Most come from openfootball (public domain). EXTRA holds the ones it lacks, checked against Wikipedia, 11v11 and match reports.
-Run: python3 cups.py"""
+Run from the main folder: python3 scripts/cups.py"""
 import json, os, re, urllib.request
 RAW = "https://raw.githubusercontent.com/openfootball"
 SEASONS = [f"{y}-{str(y + 1)[2:]}" for y in range(2016, 2026)]

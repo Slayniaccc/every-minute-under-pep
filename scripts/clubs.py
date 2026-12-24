@@ -1,6 +1,6 @@
 """Makes one file per club, and results.json for the title race page.
 Covers the nine clubs that played in all ten Premier League seasons, 2016/17 to 2025/26.
-Run: python3 clubs.py   (Python 3.9 or later, nothing else needed)"""
+Run from the main folder: python3 scripts/clubs.py   (Python 3.9 or later, nothing else needed)"""
 import csv, datetime, io, json, os, urllib.request
 from collections import Counter, defaultdict
 
@@ -11,7 +11,7 @@ SEASONS = [f"{y}-{str(y + 1)[2:]}" for y in range(2016, 2026)]
 # file name: (permanent team code, name in the results data)
 CLUBS = {"man-city": ("43", "Manchester City"), "arsenal": ("3", "Arsenal"), "chelsea": ("8", "Chelsea"), "crystal-palace": ("31", "Crystal Palace"),
          "everton": ("11", "Everton"), "liverpool": ("14", "Liverpool"), "man-utd": ("1", "Manchester United"), "tottenham": ("6", "Tottenham"), "west-ham": ("21", "West Ham")}
-NAMES = json.load(open("names.json", encoding="utf-8")) if os.path.exists("names.json") else {}   # player code: better name
+NAMES = json.load(open("scripts/names.json", encoding="utf-8"))   # player code: better name
 
 def get(url):
     os.makedirs("raw", exist_ok=True); path = "raw/" + url.replace("/", "_")

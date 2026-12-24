@@ -72,17 +72,17 @@ The site reads these files from `public/`:
 
 **The last two aren't in git.** They come from Transfermarkt data in a project that states no licence, so they aren't shared here. The site works without them, but leaves out transfers, player details and cup records. The tests that need them are skipped.
 
-To make the data again, with Python 3.9 or later:
+The scripts are in `scripts/`. To make the data again, with Python 3.9 or later, run them from the main folder:
 
 ```sh
-python3 clubs.py
+python3 scripts/clubs.py
 mv clubs/man-city.json public/clubs/
 mv results.json public/
-python3 cups.py
-python3 cup_players.py FOLDER
+python3 scripts/cups.py
+python3 scripts/cup_players.py FOLDER
 ```
 
-`clubs.py` also writes `summary.json` and files for other clubs in `clubs/`. The site doesn't use them, so delete them. Downloads are kept in `raw/`. `names.json` holds clearer player names.
+`clubs.py` also writes `summary.json` and files for other clubs in `clubs/`. The site doesn't use them, so delete them. Downloads are kept in `raw/`. `scripts/names.json` holds clearer player names.
 
 `FOLDER` must hold `player_performances.csv`, `transfer_history.csv` and `player_profiles.csv`, all from football-datasets. There, each is in its own folder under `datalake/transfermarkt/`, so copy all three into one folder. Install [Git LFS](https://git-lfs.com) before cloning it. Without it you get small pointer files in place of the data.
 

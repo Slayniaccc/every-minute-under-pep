@@ -1,6 +1,6 @@
 """Makes cup-players.json (each City player's matches and goals outside the league under Pep) and profiles.json (who he is, and his transfers).
 Needs three files from github.com/salimt/football-datasets (Transfermarkt data): player_performances.csv, transfer_history.csv, player_profiles.csv.
-Run after clubs.py and cups.py: python3 cup_players.py FOLDER_WITH_THE_FILES"""
+Run from the main folder, after clubs.py and cups.py: python3 scripts/cup_players.py FOLDER_WITH_THE_FILES"""
 import csv, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 FOLDER, CITY = sys.argv[1], "281"
