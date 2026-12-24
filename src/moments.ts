@@ -1,5 +1,6 @@
 import { cupWon } from "./cups";
 import { formatDate } from "./data";
+import { departure } from "./profiles";
 import { table } from "./race";
 import type { Around, CupMatch, Data, Moment } from "./types";
 
@@ -51,16 +52,21 @@ function findMoments(d: Data): Around[] {
   });
 
   const players = [...d.players.values()], names = (found: typeof players) => listNames(found.map(p => p.name));
+  const lastSeason = d.seasons.length - 1, end = d.matches.at(-1)!.date;
+  // Before the last season, a last match is known from the matches alone. In it, only if he left before the end.
+  const isOver = (id: string, season: number) => {
+    const left = d.profiles[id] && departure(d.profiles[id]);
+    return season < lastSeason || (!!left && left.date <= end);
+  };
   const biggest = Math.max(...d.matches.map(m => m.for - m.against));
   d.matches.forEach((m, i) => {
     if (m.for - m.against === biggest) add(i, "City’s biggest league win under Pep");
     for (const a of m.played) {
       if (a.goals >= 3) add(i, `${d.players.get(a.player)!.name} scores ${COUNT[a.goals]}`);
     }
-    // Everyone is new in the very first match, and nobody has left yet in the last season.
-    const first = players.filter(p => p.first === i), last = players.filter(p => p.last === i);
+    const first = players.filter(p => p.first === i), last = players.filter(p => p.last === i && isOver(p.id, m.season));
     if (first.length && i > 0) add(i, `First league match under Pep: ${names(first)}`);
-    if (last.length && m.season < d.seasons.length - 1) add(i, `Last league match under Pep: ${names(last)}`);
+    if (last.length) add(i, `Last league match under Pep: ${names(last)}`);
   });
 
   for (const cup of d.cups) {
