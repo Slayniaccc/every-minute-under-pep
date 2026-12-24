@@ -1,0 +1,9 @@
+node_modules
+dist
+raw
+CLAUDE.md
+AGENTS.md
+.claude
+# From a source with no stated licence. The site works without them.
+public/cup-players.json
+public/profiles.json
