@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { formatDate, number, plural, together } from "./data";
+import { formatDate, plural, together } from "./data";
 import { drawStrip, mix, YARN } from "./scarf";
 import type { Data, Picked } from "./types";
 
@@ -54,7 +54,7 @@ function summary(d: Data, { id, other }: Picked): string {
     return `Both played in ${plural(both.matches, "league match", "league matches")} for Man City, ${both.won} won`;
   }
   const p = d.players.get(id)!;
-  return `${plural(p.matches, "match", "matches")}, ${number(p.minutes)} minutes, ${plural(p.goals, "goal")}`;
+  return `${plural(p.matches, "match", "matches")}, ${plural(p.minutes, "minute")}, ${plural(p.goals, "goal")}`;
 }
 
 /** The window with a picture of the scarf to save and a link to copy. slug names the file: "de-bruyne-and-rodri". */

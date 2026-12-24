@@ -67,7 +67,7 @@ export function buildStory(d: Data): Stop[] {
     },
     {
       match: lastOfSeason(d, 7), highlight: null, title: "Four in a row",
-      text: "City win their last nine league matches to finish two points ahead of Arsenal. No English club had won four league titles in a row before.",
+      text: "City win their last nine league matches to finish two points ahead of Arsenal. No English men’s club had won four league titles in a row before.",
     },
     {
       match: deBruyne.last, highlight: lit(deBruyne.id), title: "De Bruyne’s last match",

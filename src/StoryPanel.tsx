@@ -20,6 +20,10 @@ export function StoryPanel({ stops, story, end }: { stops: Stop[]; story: Story;
   if (step === null) return null;
   const last = stops.length - 1, finished = step === last && !playing;
 
+  // At either end the button stays focusable, or the keyboard would lose its place as it reaches the end.
+  const move = (label: string, icon: "back" | "next", to: number) =>
+    <button aria-label={label} aria-disabled={!stops[to]} onClick={() => { if (stops[to]) story.go(to); }}><Icon name={icon} /></button>;
+
   return <section className="story" aria-label="Story">
     <div className="text" aria-live="polite" aria-atomic="true">
       <p className="count"><span className="sr">Stop {step + 1} of {stops.length}: </span>{stops[step].title}</p>
@@ -29,11 +33,11 @@ export function StoryPanel({ stops, story, end }: { stops: Stop[]; story: Story;
       {stops.map((stop, n) => <i key={stop.match} className={n <= step ? "on" : ""} />)}
     </div>
     <div className="actions">
-      <button aria-label="Previous stop" disabled={step === 0} onClick={() => story.go(step - 1)}><Icon name="back" /></button>
+      {move("Previous stop", "back", step - 1)}
       <button ref={main} className="main" onClick={finished ? story.start : story.toggle}>
         <Icon name={playing ? "pause" : "play"} />{finished ? "Play again" : playing ? "Pause" : "Continue"}
       </button>
-      <button aria-label="Next stop" disabled={step === last} onClick={() => story.go(step + 1)}><Icon name="next" /></button>
+      {move("Next stop", "next", step + 1)}
       <button onClick={end}>End story</button>
     </div>
   </section>;

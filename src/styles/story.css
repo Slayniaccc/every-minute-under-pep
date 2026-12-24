@@ -20,6 +20,7 @@ svg.icon.solid { fill: currentColor; stroke: none }
 .story .steps .on { background: var(--accent) }
 .story .actions { flex-wrap: nowrap }
 .story .actions button { padding-inline: 11px; white-space: nowrap }
+.story .actions [aria-disabled="true"] { opacity: .45; cursor: default }
 .story .actions .main { flex: 1; justify-content: center }
 
 /* The share window */
@@ -44,4 +45,13 @@ svg.icon.solid { fill: currentColor; stroke: none }
 
 @media (min-width: 960px) {
   .story .steps { margin-top: 12px }
+}
+/* Too narrow for four buttons in a row */
+@media (max-width: 359px) {
+  .story .actions { flex-wrap: wrap }
+  .story .actions .main { flex-basis: auto } /* or it shrinks to stay in the row */
+}
+/* Zoomed in to 400%. scarf.css makes the whole panel scroll, so the story doesn't scroll by itself. */
+@media (max-height: 340px) and (max-width: 959px) {
+  .story { flex: none; overflow: visible }
 }
