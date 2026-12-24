@@ -1,1 +1,178 @@
 /* The scarf page: intro, colour key, sample row, needle, match panel and summary. */
+:root { --panel: clamp(270px, 44svh, 350px) } /* height of the match panel along the bottom */
+
+/* Intro and colour key */
+.intro { display: grid; gap: 14px; padding-block: 24px 40px }
+.intro h2 { margin-top: 8px; font-size: 1.2rem }
+
+.key { display: grid; border-bottom: 1px solid var(--line) }
+.key button {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; min-height: 58px; padding: 0;
+  background: none; border: 0; border-top: 1px solid var(--line); text-align: start;
+}
+.key b {
+  flex: none; align-self: stretch; width: 88px;
+  display: grid; place-items: center; font: 600 1.08rem var(--display);
+}
+.key span { line-height: 1.25 }
+.key strong { margin-right: 4px; font-weight: 600 }
+.key small { display: block; font-size: .88rem; color: var(--soft) }
+.key button[aria-pressed="true"] { background: var(--panel-bg) }
+/* Pale pink would melt into the lit row without an edge. */
+.key button[aria-pressed="true"] b { box-shadow: inset 0 0 0 1px var(--ink) }
+.key button[aria-pressed="true"] strong,
+.key button:hover strong { text-decoration: underline; text-underline-offset: 3px }
+
+/* How to read a row */
+.sample { display: grid; gap: 12px; margin-top: 26px }
+.sample h2 { margin-top: 0 }
+.big-row { position: relative; display: flex; height: 64px; padding-right: 16px }
+.big-row button {
+  flex: none; height: 64px; padding: 0; border: 0; border-right: 1px solid var(--bg);
+  background-image: repeating-linear-gradient(90deg, #0000 0 5px, rgb(30 0 12 / .16) 5px 6px);
+}
+.big-row button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px var(--bg) }
+.big-row button:focus-visible { position: relative; z-index: 1 }
+.big-row .gap { border: 1px dashed var(--soft) }
+.big-row .card { position: absolute; top: 22px; right: 2px; width: 10px; height: 18px }
+.told { min-height: 3em }
+.told i {
+  display: inline-block; width: 14px; height: 14px; margin-right: 7px;
+  border: 1px solid var(--ink); vertical-align: -1px;
+}
+
+.signs { display: grid; margin: 0; border-top: 1px solid var(--line) }
+.signs div {
+  display: grid; grid-template-columns: 8.2em 1fr; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 1.35;
+}
+.signs dt { font-weight: 600 }
+.signs dd { margin: 0 }
+/* Every sign takes up 33px, so the words beside them line up. */
+.sign { display: inline-block; width: 24px; height: 15px; margin-right: 9px; background: var(--accent); vertical-align: -2px }
+.sign.thin { width: 6px; margin-inline: 9px 18px }
+.sign.hole { background: none; border: 1px dashed var(--soft) }
+.sign.grey { background: var(--dim); border: 1px solid var(--line) }
+.card { display: inline-block; width: 8px; height: 12px; background: #d5122e; vertical-align: -1px }
+.signs .card { margin-inline: 8px 16px }
+.signs .diamond { margin-inline: 7px 15px }
+
+/* The scarf */
+.cloth { max-width: 660px; margin-inline: auto; padding-inline: 16px 4px }
+.track { position: relative }
+.track > div:first-child { position: absolute; inset: 0 }
+/* The drawing reads its ink, ground and faded yarn from these three colours. */
+.track canvas { color: var(--ink); background: var(--bg); outline: 0 solid var(--dim); cursor: pointer }
+
+/* Sticky, so the needle rests on the first and last rows instead of leaving the scarf. */
+.needle { position: sticky; top: calc((100svh - var(--panel)) / 2); z-index: 2; height: 0 }
+.live { position: absolute; top: -17px; left: -16px; right: -4px; height: 34px; pointer-events: none }
+.loops {
+  position: absolute; top: 0; left: 16px; right: 28px; height: 30px;
+  background: var(--bg); box-shadow: 0 0 0 2px var(--bg);
+}
+.loops span {
+  position: absolute; top: 0; bottom: 0;
+  border-right: 1px solid var(--bg); border-radius: 0 0 5px 5px;
+  background-image: repeating-linear-gradient(90deg, #0000 0 4px, rgb(30 0 12 / .16) 4px 5px);
+  pointer-events: auto; cursor: pointer;
+}
+.loops .lit { box-shadow: inset 0 0 0 1px var(--ink) }
+.shaft {
+  position: absolute; top: 20px; left: 0; right: 4px; height: 7px; border-radius: 1px 4px 4px 1px;
+  background: linear-gradient(#f4f6f8, #aab3bb 45%, #59626b); box-shadow: 0 2px 3px rgb(30 0 12 / .4);
+}
+.shaft::after {
+  content: ""; position: absolute; top: -5px; right: -2px;
+  width: 12px; height: 17px; border-radius: 4px; background: #d5122e;
+}
+/* As tall as the space under the needle, so the last row can reach it. */
+.fringe {
+  height: calc((100svh - var(--panel)) / 2); margin-right: 24px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 5px, #0000 5px 11px) top / 100% 72px no-repeat;
+}
+
+/* The match panel */
+.panel {
+  position: sticky; bottom: 0; z-index: 3; height: var(--panel);
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 16px 0; background: var(--panel-bg);
+}
+.now h2 { font-size: 1.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.now p { font-size: .94rem; color: var(--soft) }
+.move { display: flex; align-items: center; gap: 8px }
+.move button, .choose select { height: 44px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px }
+.move button { flex: none; display: grid; place-items: center; width: 48px; padding: 0 }
+.move button:disabled { opacity: .4; cursor: default }
+.move input { flex: 1; height: 44px; margin: 0; accent-color: var(--accent) }
+.choose { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.choose select { width: 100%; padding-inline: 8px }
+.scroller {
+  flex: 1; min-height: 0; margin-inline: -16px; padding: 2px 16px 12px;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.scroller:focus-visible { outline-offset: -3px }
+
+.played { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); column-gap: 16px }
+.played button {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 4px 0;
+  background: none; border: 0; border-bottom: 1px solid var(--line); text-align: start;
+}
+.played button > span { flex: 1; line-height: 1.2 }
+.played button[aria-pressed="true"] > span { font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.played i { flex: none; width: 8px; height: 28px; border: 1px solid var(--ink) }
+.played small { display: block; font-size: .82rem; color: var(--soft) }
+.played em {
+  margin-left: 6px; padding: 1px 5px; background: #c20f29; color: #fff;
+  font-size: .82rem; font-style: normal; white-space: nowrap;
+}
+.played b { font-weight: 600; font-variant-numeric: tabular-nums }
+
+.moments { display: grid; gap: 3px; padding: 2px 0 8px; font-size: .97rem; line-height: 1.35 }
+.moments small { font-size: .86rem; color: var(--soft) }
+
+/* The card for a player, a pair or a season's new players */
+.follow { padding-block: 4px 12px; font-size: .97rem }
+.follow .head { display: flex; align-items: center; gap: 16px }
+.follow h3 { flex: 1; font-size: 1.35rem }
+.follow .plain { flex: none; min-height: 32px }
+.follow dl { display: flex; gap: 28px; margin: 4px 0 }
+.follow dt { font-size: .88rem; color: var(--soft) }
+.follow dd { margin: 0; font: 700 1.5rem/1.1 var(--display) }
+.follow i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border: 1px solid var(--ink) }
+.follow p i { margin-right: 7px; vertical-align: -1px }
+.follow table { width: 100%; margin-top: 6px; border-collapse: collapse }
+.follow th, .follow td { padding: 5px 0; font-weight: 400; font-variant-numeric: tabular-nums; text-align: right }
+.follow th:first-child { text-align: left }
+.follow thead th { font-size: .88rem; color: var(--soft) }
+.follow tbody th { font-weight: 600 }
+.follow tbody .sub { padding-top: 10px; font-size: .88rem; font-weight: 400; color: var(--soft) }
+
+/* Under the scarf */
+.after { display: grid; gap: 56px; padding-block: 56px }
+.after h2 { margin-bottom: 10px; font-size: 2rem }
+.after ol { margin-top: 20px }
+.used li { display: flex; align-items: center; gap: 10px; height: 34px; font: 600 1rem var(--display) }
+.used li > span { flex: none; width: 3.6em }
+.used div { flex: 1; display: flex; gap: 2px }
+.used i { flex: 1; height: 24px }
+.used b { flex: none; width: 1.4em; text-align: right; font-variant-numeric: tabular-nums }
+
+@media (min-width: 700px) {
+  .intro { padding-block: 32px 48px }
+}
+@media (min-width: 960px) {
+  :root { --panel: 0px } /* the panel moves to the right, so the needle has the whole height */
+  .key, .signs { grid-template-columns: 1fr 1fr; column-gap: 40px }
+  .stage {
+    display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px;
+    max-width: 1152px; margin-inline: auto;
+  }
+  .cloth { width: 100%; max-width: none; margin: 0 }
+  .panel { top: 0; bottom: auto; height: 100svh; gap: 12px; padding: 24px 20px 0 }
+  .scroller { margin-inline: -20px; padding-inline: 20px }
+  .now h2 { font-size: 1.8rem; white-space: normal }
+  .after { grid-template-columns: 1fr 1fr }
+}
