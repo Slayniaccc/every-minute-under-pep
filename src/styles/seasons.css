@@ -82,7 +82,7 @@
 .standings abbr { text-decoration: none }
 .standings button { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; line-height: 1.15 }
 .standings button:hover, .standings button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px }
-.standings small { display: block; margin-top: -9px; padding-bottom: 5px; color: var(--soft); font-size: .82rem }
+.standings small { color: var(--soft); font-size: .82rem }
 .standings .first :is(th, td, button) { font-weight: 600 }
 .standings .moved { background: var(--panel-bg) }
 
@@ -116,7 +116,17 @@
   .race { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start }
   .ask, .verdict { grid-column: 1 / -1 }
   .verdict { margin-inline: 0 }
-  .standings { position: sticky; top: 76px }
   .standings th, .standings td, .standings button { height: 34px; min-height: 34px }
-  .standings small { display: inline; margin: 0 0 0 8px }
+  .standings small { margin-left: 8px }
+}
+@media (width < 960px) {
+  /* The old place goes under the name. The button still covers both, so it stays easy to tap. */
+  .standings .moved button { min-height: 0; padding-block: 12.2px 3.2px }
+  .standings .moved th { position: relative }
+  .standings .moved button::after { content: ""; position: absolute; inset: 0 }
+  .standings small { display: block; padding-bottom: 5px }
+}
+/* Up to 784px of table, 76px down. In a shorter window its last rows would stay out of sight. */
+@media (min-width: 960px) and (min-height: 870px) {
+  .standings { position: sticky; top: 76px }
 }

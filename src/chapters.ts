@@ -60,7 +60,7 @@ export const CHAPTERS: Chapter[] = [
   {
     title: "Four in a row",
     text: "City win their last nine league matches to finish two points ahead of Arsenal. "
-      + "No English club had won four league titles in a row before. "
+      + "No English men’s club had won four league titles in a row before. "
       + "They also win the Super Cup and the Club World Cup, "
       + "but lose on penalties to Real Madrid in the Champions League.",
   },

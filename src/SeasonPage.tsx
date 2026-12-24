@@ -161,8 +161,8 @@ function Places({ data, n, matches, first }: { data: Data; n: number; matches: M
   const half = matches.length / 2;
   return <section className="places" ref={frame}>
     <h2>{daysTop ? `Top after ${daysTop} of ${matches.length} matches` : "Never top of the table"}</h2>
-    <p>City’s league place at the end of each day they played. Bars show each result: blue and up for a win, red and
-      down for a defeat, grey for a draw. Longer means a bigger score.</p>
+    <p>City’s league place at the end of each day they played. Bars show each result: up for a win, down for a
+      defeat, a short bar for a draw. Longer means a bigger score.</p>
     <svg viewBox={`0 0 ${width} ${LINE + RESULTS}`} role="img"
       aria-label={`City were ${ordinal(at[0])} after one match, ${ordinal(at[half - 1])} after ${half} and ${ordinal(at.at(-1)!)} at the end.`}
       onPointerDown={choose} onPointerMove={e => { if (e.buttons) choose(e); }}>
