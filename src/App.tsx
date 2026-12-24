@@ -92,7 +92,7 @@ function Page({ data, route }: { data: Data; route: Route }) {
     case "seasons": return <SeasonsPage data={data} />;
     case "players": return <PlayersPage data={data} />;
     case "season": return <SeasonPage key={route.season} data={data} n={findSeason(data, route.season)} />;
-    case "player": return <PlayerPage key={route.slug} data={data} player={findPlayer(data, route.slug)!} />;
+    case "player": return <PlayerPage data={data} player={findPlayer(data, route.slug)!} />;
     case "scarf": return <ScarfPage data={data} players={route.players} start={route.match} />;
     case "race": return null; // Race shows it
   }
@@ -130,7 +130,8 @@ function Title({ text, narrow, wide, moved }: TitleText & { moved: boolean }) {
     document.title = text;
     if (!moved) return;
     scrollTo({ top: 0, behavior: "instant" });
-    heading.current!.focus({ preventScroll: true });
+    // The menu that chose this page may still be in use, and needs the next key.
+    if (!document.activeElement?.matches("select")) heading.current!.focus({ preventScroll: true });
   }, [text]);
 
   return <header ref={box}>
@@ -158,12 +159,20 @@ function Menu({ page }: { page: Route["page"] }) {
 function useLoaded<T>(load: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);
   const [failed, setFailed] = useState(false);
+  const retried = useRef(false);
   const run = useCallback(() => {
     setFailed(false);
     load().then(setData, () => setFailed(true));
   }, [load]);
   useEffect(run, [run]);
-  return { data, failed, retry: run };
+
+  // "Try again" had the focus and has now gone. On a first load, focus stays where the browser put it.
+  useEffect(() => {
+    if (!data || !retried.current || document.activeElement !== document.body) return;
+    document.querySelector("h1")!.focus({ preventScroll: true });
+  }, [data]);
+
+  return { data, failed, retry: () => { retried.current = true; run(); } };
 }
 
 function Status({ failed, retry, what }: { failed: boolean; retry: () => void; what: string }) {
