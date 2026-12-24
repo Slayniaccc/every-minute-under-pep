@@ -2,6 +2,10 @@
 
 All 380 of Man City's league matches under Pep Guardiola, 13 August 2016 to 24 May 2026, drawn as one long football scarf. Each row is a match. Each stretch of yarn is a player, as wide as the minutes he played, coloured by his first league season under Pep.
 
+![The scarf at City 3–2 Aston Villa in May 2022, with claret rows giving way to pink and ice blue, beside a panel listing who played](screenshots/scarf.png)
+
+Here the needle is on the day City won the 2021/22 title. The panel shows who played, for how long, and who scored. A gold diamond is a trophy. A red mark is a sending-off, and the white gap beside it is the minutes lost.
+
 | Address | What it shows |
 |---|---|
 | (none) or `#man-city` | The scarf, a match panel, and a story that travels down it |
@@ -15,6 +19,34 @@ All 380 of Man City's league matches under Pep Guardiola, 13 August 2016 to 24 M
 | `#title-race-2018-19` | Change any result and see who wins the league |
 
 Any other address shows the scarf. One or two players can also be saved as a picture.
+
+## What it looks like
+
+These were taken without the two data files that [aren't in git](#the-data), so your copy will look the same.
+
+**The start page** explains the colours before you reach the scarf. Dark claret is the 2016/17 team, and each later season's new players get their own colour.
+
+![The start page, with its title in knitted letters, the Play the story button and the start of the colour key](screenshots/start.png)
+
+**Two players compared.** De Bruyne's yarn is claret, Rodri's is blue, and everyone else fades to grey. The panel counts the matches they both played in.
+
+![The scarf with only De Bruyne and Rodri lit, and a table of their matches, minutes and goals](screenshots/compare.png)
+
+**One season.** The line is City's league place after each match. The bars are the results: up for a win, down for a defeat, short for a draw.
+
+![The 2017/18 page: champions with 100 points, and a chart that reaches first place early and stays there](screenshots/season.png)
+
+**One player.** His record, why his yarn is that colour, and where he appears in all 380 matches.
+
+![De Bruyne's page: 260 league matches, 65 goals, and a small scarf with his yarn picked out](screenshots/player.png)
+
+**The title race.** Turn one of City's 2018/19 wins into a draw and Liverpool are champions by a point.
+
+![The 2018/19 table after one changed result, with Liverpool first on 97 points and Manchester City second on 96](screenshots/title-race.png)
+
+**On a phone,** the match panel sits under the scarf.
+
+<img src="screenshots/phone.png" width="300" alt="The scarf on a phone, with the match panel filling the bottom of the screen">
 
 ## Run it
 
