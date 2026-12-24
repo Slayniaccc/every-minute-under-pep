@@ -83,17 +83,21 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   const telling = story.step !== null;
 
   // Whatever the reader does by hand goes through these, so it always closes the story.
-  const show: Show = h => { story.close(); setHighlight(h); };
+  // The share window shows what was lit before, so it closes too.
+  const show: Show = h => { story.close(); setSharing(false); setHighlight(h); };
   const goTo: GoTo = match => {
     if (telling) show(null);
     scrollToMatch(match);
   };
-  // The button that ends it goes away, so the slider that comes back takes the focus.
-  const endStory = () => {
-    flushSync(() => show(null));
-    panel.current!.querySelector("input")!.focus({ preventScroll: true });
-  };
   const follow = (id: string) => show({ kind: "player", id });
+  const focusSlider = () => panel.current!.querySelector("input")!.focus({ preventScroll: true });
+  // The button that ends it goes away, so the slider that comes back takes the focus.
+  const endStory = () => { flushSync(() => show(null)); focusSlider(); };
+  /** For buttons above and below the scarf. The focus goes along, or the next Tab would jump back to the button. */
+  const visit = (match: number, player?: string) => {
+    flushSync(() => { goTo(match); if (player) follow(player); });
+    focusSlider();
+  };
   const pick = (id: string) => {
     const already = highlight?.kind === "player" && highlight.id === id && !highlight.other;
     if (already) show(null); else follow(id);
@@ -104,7 +108,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   useEffect(() => {
     if (telling) return;
     const now = location.hash;
-    const saysNobody = now === "" || now === "#man-city" || now.startsWith("#match-");
+    const saysNobody = /^(#man-city|#match-.*)?$/i.test(now); // App doesn't mind capitals either
     if (slug ? now === `#${slug}` : saysNobody) return;
     location.replace(`#${slug || "man-city"}`);
   }, [slug, telling]);
@@ -137,7 +141,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
       </p>
       <div className="actions">
         <button className="main" onClick={story.start}><Icon name="play" />Play the story</button>
-        <button onClick={() => goTo(0)}>Go to the scarf</button>
+        <button onClick={() => visit(0)}>Go to the scarf</button>
         <a className="button" href="#seasons">Season by season</a>
         <a className="button" href="#players">All players</a>
       </div>
@@ -149,7 +153,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
       </p>
       <ColourKey data={data} highlight={highlight} show={show} />
       <p className="note">Tap a colour to light it up on the scarf. Tap the band after a season for its full story.</p>
-      <HowToRead data={data} goTo={goTo} />
+      <HowToRead data={data} goTo={visit} />
     </section>
 
     <section className="stage" aria-label="The scarf">
@@ -170,7 +174,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
       </aside>
     </section>
 
-    <Summary data={data} pick={id => { follow(id); scrollToMatch(data.players.get(id)!.first); }} />
+    <Summary data={data} pick={id => visit(data.players.get(id)!.first, id)} />
     {sharing && highlight?.kind === "player" &&
       <ShareDialog data={data} picked={highlight} slug={slug} close={() => setSharing(false)} />}
   </main>;
@@ -232,15 +236,24 @@ function Controls({ data, index, highlight, goTo, pick, show, share }: ControlsP
   const picked = highlight?.kind === "player" ? highlight : null;
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => { scroller.current!.scrollTo(0, 0); }, [highlight]);
+  // The match reached with the two buttons, to read out. Any other way of moving empties it.
+  const [stepped, setStepped] = useState<number | null>(null);
+  useEffect(() => setStepped(s => s === index ? s : null), [index]);
+  const step = (to: number) => {
+    if (to < 0 || to > last) return;
+    goTo(to);
+    setStepped(to);
+  };
   // The button that clears goes away too, so keep the focus in the panel.
   const clear = () => { scroller.current!.focus({ preventScroll: true }); show(null); };
 
   return <>
     <div className="move">
-      <button onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous match"><Icon name="back" /></button>
+      <button onClick={() => step(index - 1)} aria-disabled={index === 0} aria-label="Previous match"><Icon name="back" /></button>
       <input id="match" type="range" min={0} max={last} value={index} onChange={e => goTo(Number(e.target.value))}
         aria-label="Match" aria-valuetext={describe(data.matches[index])} />
-      <button onClick={() => goTo(index + 1)} disabled={index === last} aria-label="Next match"><Icon name="next" /></button>
+      <button onClick={() => step(index + 1)} aria-disabled={index === last} aria-label="Next match"><Icon name="next" /></button>
+      <span className="sr" role="status">{stepped !== null && describe(data.matches[stepped])}</span>
     </div>
     <Menus data={data} season={data.matches[index].season} picked={picked} goTo={goTo} show={show} />
     <div className="scroller" ref={scroller} tabIndex={0} role="region" aria-label="Who played">
@@ -298,8 +311,6 @@ function WhoPlayed({ data, match, picked, pick }: { data: Data; match: Match; pi
     </ul>
     {uncredited > 0 &&
       <p className="note">{plural(uncredited, "goal")} not credited to a City player, such as an opponent’s own goal.</p>}
-    {match.played.some(a => a.assists > 0) &&
-      <p className="note">Assists follow the fantasy game, which counts more of them than the official record does.</p>}
   </>;
 }
 

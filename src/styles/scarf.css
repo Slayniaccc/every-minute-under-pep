@@ -104,7 +104,8 @@
 .move { display: flex; align-items: center; gap: 8px }
 .move button, .choose select { height: 44px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px }
 .move button { flex: none; display: grid; place-items: center; width: 48px; padding: 0 }
-.move button:disabled { opacity: .4; cursor: default }
+/* Not disabled, which would drop the keyboard's focus at the first and last match. */
+.move button[aria-disabled="true"] { opacity: .4; cursor: default }
 .move input { flex: 1; height: 44px; margin: 0; accent-color: var(--accent) }
 .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .choose select { width: 100%; padding-inline: 8px }
@@ -160,6 +161,15 @@
 .used i { flex: 1; height: 24px }
 .used b { flex: none; width: 1.4em; text-align: right; font-variant-numeric: tabular-nums }
 
+/* Zoomed in to 400%. The panel would cover the whole scarf, so it shrinks and scrolls as one. */
+@media (max-height: 340px) and (max-width: 959px) {
+  :root { --panel: 55svh }
+  .panel { overflow-y: auto }
+  .scroller { flex: none; overflow: visible }
+}
+@media (max-width: 379px) {
+  .now h2 { font-size: 1.15rem; white-space: normal } /* room for Wolverhampton Wanderers */
+}
 @media (min-width: 700px) {
   .intro { padding-block: 32px 48px }
 }
