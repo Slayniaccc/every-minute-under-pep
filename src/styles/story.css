@@ -1,1 +1,47 @@
 /* The story controls, icons and the share window. */
+
+svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2.5 }
+svg.icon.solid { fill: currentColor; stroke: none }
+
+/* The story, in place of the match panel's controls */
+.story {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding-bottom: 12px;
+  overflow-y: auto;
+}
+.story .text { display: grid; gap: 8px }
+.story .count { margin-top: 4px; font: 700 1.3rem/1.15 var(--display) }
+.story .steps { display: flex; gap: 4px; margin-top: auto }
+.story .steps i { flex: 1; height: 5px; background: var(--line) }
+.story .steps .on { background: var(--accent) }
+.story .actions { flex-wrap: nowrap }
+.story .actions button { padding-inline: 11px; white-space: nowrap }
+.story .actions .main { flex: 1; justify-content: center }
+
+/* The share window */
+.share {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.share::backdrop { background: rgb(20 0 8 / .7) }
+.share > div { display: grid; gap: 12px; padding: 16px }
+.share img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60dvh;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .story .steps { margin-top: 12px }
+}
