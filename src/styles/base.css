@@ -117,7 +117,7 @@ footer .wrap { display: grid; gap: 8px }
 .top :is(button, a):hover > span:first-child { text-decoration: underline }
 .top b { flex: none; width: 3.2em; text-align: right; font-variant-numeric: tabular-nums }
 .bar { flex: 1 }
-.bar i { display: block; height: 24px }
+.bar i { display: block; height: 24px; border: 1px solid var(--ink) }
 
 /* Large numbers with a label above */
 .figures { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 }

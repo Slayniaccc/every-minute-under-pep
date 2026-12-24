@@ -53,7 +53,7 @@
 .career td:nth-child(2) { width: 45% }
 .career tfoot th, .career tfoot td { border-top: 2px solid var(--ink); font-weight: 600 }
 .share-bar { display: block; background: var(--dim) }
-.share-bar i { display: block; height: 22px }
+.share-bar i { display: block; height: 22px; border: 1px solid var(--ink) }
 
 @media (min-width: 960px) {
   .filters { grid-template-columns: 2fr 1fr 1fr }

@@ -168,7 +168,7 @@ function LeagueSeasons({ data, player, games }: GamesProps) {
   }).filter(s => s.matches);
   return <section>
     <h2>The league, season by season</h2>
-    <p>The bar is his share of all the minutes he could have played.</p>
+    <p>The bar is his share of the {number(SEASON_MINUTES)} minutes in a full league season.</p>
     <table className="career">
       <thead><tr>
         <th scope="col">Season</th>

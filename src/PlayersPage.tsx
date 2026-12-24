@@ -18,8 +18,14 @@ const ORDERS: Record<Order, string> = {
   first: "First to play",
 };
 
-const biggestFee = ({ profile }: Person) =>
-  Math.max(0, ...(profile?.moves ?? []).filter(m => m.type === "signed").map(feeSize));
+/** His most expensive signing. He may have come back for more than his first arrival cost. */
+const topSigning = ({ profile }: Person) => profile?.moves
+  .filter(m => m.type === "signed" && feeSize(m) > 0)
+  .sort((a, b) => feeSize(b) - feeSize(a))[0];
+const biggestFee = (p: Person) => {
+  const signing = topSigning(p);
+  return signing ? feeSize(signing) : 0;
+};
 
 const COMPARE: Record<Order, (a: Person, b: Person) => number> = {
   minutes: (a, b) => b.player.minutes - a.player.minutes,
@@ -55,17 +61,18 @@ export function PlayersPage({ data }: { data: Data }) {
   const hasCups = Object.keys(data.cupPlayers.players).length > 0;
   const orders = (Object.keys(ORDERS) as Order[]).filter(o => o !== "fee" || hasProfiles);
 
-  const words = slugify(search.trim());
+  const words = slugify(search).replace(/^-|-$/g, "");
+  const nothingToFind = search.trim() !== "" && !words; // only punctuation or an emoji
   const shown = people
     .filter(p => season < 0 || p.player.firstSeason === season)
-    .filter(p => searchText(p).includes(words))
+    .filter(p => !nothingToFind && searchText(p).includes(words))
     .sort(COMPARE[order]);
 
   return <main className="wrap squad">
     <h2>Everyone on the scarf</h2>
     <p>
       All {people.length} players who had league minutes under Pep.
-      {hasCups && " Matches and goals count every competition."} The colour is his first league season.
+      {hasCups ? " Matches and goals count every competition." : " Matches and goals are in the league only."} The colour is his first league season.
     </p>
     <div className="filters">
       <input type="search" aria-label="Find a player" value={search} onChange={e => setSearch(e.target.value)}
@@ -82,15 +89,18 @@ export function PlayersPage({ data }: { data: Data }) {
       {shown.length ? plural(shown.length, "player") : "No one matches. Try a shorter word, or choose all colours."}
     </p>
     <ul className="cards">
-      {shown.map(p => <Card key={p.player.id} person={p} season={data.seasons[p.player.firstSeason].name} />)}
+      {shown.map(p => <Card key={p.player.id} person={p} season={data.seasons[p.player.firstSeason].name}
+        signing={order === "fee" ? topSigning(p) : undefined} />)}
     </ul>
     {hasProfiles && <Fees data={data} />}
   </main>;
 }
 
-function Card({ person, season }: { person: Person; season: string }) {
+/** Shows how he first arrived, unless it is given another signing to show. */
+function Card({ person, season, signing }: { person: Person; season: string; signing?: Move }) {
   const { player, profile, matches, goals } = person;
   const yarn = YARN[player.firstSeason];
+  const left = profile && departure(profile);
   return <li>
     <a href={`#player-${player.slug}`} style={{ borderColor: yarn.yarn }}>
       <strong>{player.name}</strong>
@@ -101,16 +111,15 @@ function Card({ person, season }: { person: Person; season: string }) {
         <span><b>{goals}</b> {goals === 1 ? "goal" : "goals"}</span>{" "}
         <span><b>{number(player.minutes)}</b> league {player.minutes === 1 ? "min" : "mins"}</span>
       </span>
-      {profile && <small>In: {listed(shortArrival(profile), fee(arrival(profile)))}</small>}
-      {profile && <small>Out: {exit(departure(profile))}</small>}
+      {profile && <small>In: {signing ? brief(signing) : listed(shortArrival(profile), fee(arrival(profile)))}</small>}
+      {profile && <small>Out: {left ? brief(left) : "still a City player"}</small>}
     </a>
   </li>;
 }
 
 const sentenceCase = (text: string) => text[0].toUpperCase() + text.slice(1);
 const listed = (...parts: string[]) => parts.filter(Boolean).join(", ");
-const exit = (m: Move | null) =>
-  m ? listed(m.club || "left City", m.date.slice(0, 4), fee(m)) : "still a City player";
+const brief = (m: Move) => listed(m.club || "left City", m.date.slice(0, 4), fee(m));
 
 function Fees({ data }: { data: Data }) {
   const bought = movesIn(data, "2016-06-01", "2026-06-01", "signed").slice(0, 12);
