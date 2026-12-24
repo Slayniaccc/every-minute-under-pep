@@ -1,1 +1,122 @@
-/* The seasons, one season and the title race. */
+/* All ten seasons */
+.seasons, .chapter { display: grid; gap: 44px; padding-block: 32px 56px }
+.seasons { gap: 14px }
+.seasons h2, .chapter h2 { font-size: 2rem; margin-bottom: 10px }
+.seasons > ol { display: grid; gap: 4px; margin-top: 10px }
+.seasons > ol a { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none }
+.seasons > ol strong { font-weight: 600 }
+.seasons > ol a:hover strong { text-decoration: underline; text-underline-offset: 3px }
+.seasons dl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0 }
+.seasons dl div { padding: 7px 10px; background: var(--dim); line-height: 1.2 }
+.seasons dt { font-size: .82rem }
+.seasons dd { margin: 0; font: 600 1.05rem var(--display) }
+.everyone { margin-top: 44px }
+
+/* League places and results through a season */
+.places svg { display: block; width: 100%; height: auto; margin-top: 16px; cursor: pointer; touch-action: pan-y }
+.places text { fill: var(--soft); font: 600 15px var(--display) }
+.places .grid { stroke: var(--line); stroke-width: 1 }
+.places polyline { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round }
+.places circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2 }
+.places .cursor { fill: var(--dim) }
+.places .won { fill: light-dark(#2e86c8, #7bb6e6) }
+.places .drawn { fill: var(--soft) }
+.places .lost { fill: light-dark(#a63a5b, #e798ab) }
+.places input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent) }
+.read strong { display: block; font: 700 1.35rem var(--display) }
+
+/* Cup runs */
+.runs { display: grid; gap: 28px; margin-top: 20px }
+.runs h3 { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px; font-size: 1.35rem }
+.runs h3 span { color: var(--soft); font-weight: 600; white-space: nowrap }
+.runs h3 .won { color: var(--ink) }
+.runs li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); line-height: 1.3 }
+.runs small { display: block; color: var(--soft); font-size: .86rem }
+
+/* Short rankings of players */
+.tops { display: grid; gap: 24px; margin-top: 18px }
+.tops h3, .moves h3 { margin-bottom: 4px; font-size: 1.35rem }
+.tops a, .tops li div { display: flex; align-items: center; gap: 8px; min-height: 44px; border-top: 1px solid var(--line); text-decoration: none }
+.tops a span, .tops li div span { flex: 1 }
+.tops a:hover span { text-decoration: underline }
+.tops i { width: 8px; height: 26px; border: 1px solid var(--ink) }
+.only { margin: 28px 0 4px }
+.tops + .only { margin-top: 32px }
+
+/* Players who came and went */
+.moves { display: grid; gap: 28px; margin-top: 28px }
+.names { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px }
+.names li { min-height: 34px }
+.names small { color: var(--soft); font-size: .86rem }
+.deals a { gap: 10px; padding: 7px 0; line-height: 1.25 }
+.deals a:hover { text-decoration: underline }
+.deals i { flex: none; height: 30px }
+.deals small { display: block; color: var(--soft); font-size: .86rem }
+.deals b { font-variant-numeric: tabular-nums }
+
+/* Links to the seasons either side */
+.turn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 4px solid var(--deep); padding-top: 14px }
+.turn a { min-height: 44px; font: 600 1.1rem/1.25 var(--display); text-decoration: none }
+.turn a:last-child { text-align: right }
+.turn a:hover { text-decoration: underline }
+.turn small { display: block; color: var(--soft); font: 400 .88rem Barlow, sans-serif }
+
+/* Title race */
+.race { display: grid; gap: 28px; padding-block: 32px 56px }
+.race h2 { font-size: 2rem }
+.race button, .race select { scroll-margin-top: 96px } /* clear of the verdict, which stays on top */
+.ask { display: grid; gap: 14px }
+.ask button[aria-disabled="true"] { opacity: .45; cursor: default }
+.verdict {
+  position: sticky; top: 0; z-index: 2; max-width: none; margin-inline: -16px; padding: 12px 16px;
+  background: var(--panel-bg); line-height: 1.3;
+}
+.verdict strong { display: block; font: 700 1.35rem/1.15 var(--display) }
+
+.standings table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.standings th, .standings td { height: 44px; padding: 0 0 0 8px; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right }
+.standings thead th { height: 32px; color: var(--soft); font-size: .88rem }
+.standings th:nth-child(2) { text-align: left }
+.standings td:first-child { width: 1.6em; padding: 0; text-align: left }
+.standings tbody th { text-align: left }
+.standings abbr { text-decoration: none }
+.standings button { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; line-height: 1.15 }
+.standings button:hover, .standings button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px }
+.standings small { display: block; margin-top: -9px; padding-bottom: 5px; color: var(--soft); font-size: .82rem }
+.standings .first :is(th, td, button) { font-weight: 600 }
+.standings .moved { background: var(--panel-bg) }
+
+.fixtures .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px }
+.fixtures select { height: 44px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg) }
+.fixtures li { border-bottom: 1px solid var(--line) }
+.fixtures .changed { background: var(--panel-bg) }
+.fixtures li > button {
+  display: grid; grid-template-columns: 1fr 3.4em 1fr; align-items: center; width: 100%; min-height: 52px;
+  padding: 7px 4px; border: 0; background: none; text-align: left; line-height: 1.2;
+}
+.fixtures li > button > span:first-child { text-align: right }
+.fixtures b { text-align: center; font-variant-numeric: tabular-nums }
+.fixtures li > button:hover b { text-decoration: underline; text-underline-offset: 3px }
+.fixtures small { grid-column: 1 / -1; text-align: center; color: var(--soft); font-size: .82rem }
+.edit { display: flex; justify-content: center; gap: 28px; padding: 4px 0 14px }
+.edit > div { display: flex; align-items: center }
+.edit output { width: 2em; text-align: center; font: 700 1.4rem var(--display) }
+.edit button {
+  width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); font-size: 1.3rem; line-height: 1;
+}
+.edit button[aria-disabled="true"] { opacity: .4; cursor: default }
+
+@media (min-width: 960px) {
+  .seasons > ol a { grid-template-columns: 5.5em 17em 1fr; align-items: center }
+  .runs, .tops { grid-template-columns: repeat(3, 1fr); gap: 36px }
+  .tops.two { grid-template-columns: 1fr 1fr }
+  .moves { grid-template-columns: 1fr 1fr; gap: 48px }
+
+  .race { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start }
+  .ask, .verdict { grid-column: 1 / -1 }
+  .verdict { margin-inline: 0 }
+  .standings { position: sticky; top: 76px }
+  .standings th, .standings td, .standings button { height: 34px; min-height: 34px }
+  .standings small { display: inline; margin: 0 0 0 8px }
+}
