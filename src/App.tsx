@@ -102,7 +102,7 @@ function Page({ data, route }: { data: Data; route: Route }) {
 interface TitleText { text: string; narrow: string[]; wide: string[] }
 
 const TITLES = {
-  scarf: { text: "Every Minute Under Pep", narrow: ["EVERY", "MINUTE", "UNDER", "PEP"], wide: ["EVERY MINUTE", "UNDER PEP"] },
+  scarf: { text: "Every Minute Under Pep", narrow: ["EVERY", "MINUTE", "UNDER PEP"], wide: ["EVERY MINUTE", "UNDER PEP"] },
   seasons: { text: "City’s Ten Seasons", narrow: ["TEN", "SEASONS"], wide: ["TEN SEASONS"] },
   players: { text: "City’s Players Under Pep", narrow: ["PLAYERS"], wide: ["THE PLAYERS"] },
   race: { text: "Title Race What-If", narrow: ["TITLE", "RACE"], wide: ["TITLE RACE"] },

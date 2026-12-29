@@ -302,7 +302,7 @@ export function drawTitle(canvas: HTMLCanvasElement, width: number, title: { nar
   const wide = width > 640, lines = wide ? title.wide : title.narrow, dark = YARN[0].yarn;
   const cloth = [mix(dark, "#ffffff", 0.05), mix(dark, "#ffffff", 0.08)]; // two shades, so the plain cloth isn't flat
   const behind = mix(dark, YARN[4].yarn, 0.6); // fills the gaps between a letter's stitches
-  const letters = (wide ? [5, 7] : [5, 5, 6, 7]).map(n => YARN[n].yarn);
+  const letters = (wide ? [5, 7] : [5, 5, 7]).map(n => YARN[n].yarn);
 
   const letterRows = lines.map(line =>
     Array.from({ length: 7 }, (_, row) => [...line].map(c => letterRow(c, row)).join(".")));
