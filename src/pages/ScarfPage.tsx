@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cupText } from "../lib/cups";
 import {
-  describe, firstTeamShare, formatDate, number, percent, place, plural, seasonLink, together,
+  against, describe, firstTeamShare, formatDate, number, outcome, percent, place, plural, seasonLink, slugify, together,
 } from "../lib/data";
 import { GuideDialog } from "./Guide";
 import { useRedraw } from "../lib/hooks";
@@ -20,8 +20,16 @@ import { useStory } from "../story/useStory";
 type Show = (h: Highlight) => void;
 type GoTo = (match: number) => void;
 
-/** "de-bruyne-and-rodri" gives both players. Anything else that isn't a player gives null. */
-function fromSlug(d: Data, slug: string): Picked | null {
+/** What an address can light. */
+type Linked = Exclude<Highlight, { kind: "season" } | null>;
+const AGAINST = "against-";
+
+/** "de-bruyne-and-rodri" gives both players and "against-liverpool" the club. A name that isn't there gives null. */
+function fromSlug(d: Data, slug: string): Linked | null {
+  if (slug.startsWith(AGAINST)) {
+    const match = d.matches.find(m => AGAINST + slugify(m.opponent) === slug);
+    return match ? { kind: "opponent", name: match.opponent } : null;
+  }
   const find = (s: string) => [...d.players.values()].find(p => p.slug === s);
   const [a, b, ...rest] = slug.split("-and-").map(find);
   if (!a || rest.length) return null;
@@ -29,20 +37,22 @@ function fromSlug(d: Data, slug: string): Picked | null {
   return b && a !== b ? { kind: "player", id: a.id, other: b.id } : null;
 }
 
-/** "" when no player is picked. */
+/** "" when no player or opponent is picked. */
 function toSlug(d: Data, h: Highlight): string {
+  if (h?.kind === "opponent") return AGAINST + slugify(h.name);
   if (h?.kind !== "player") return "";
   const one = d.players.get(h.id)!.slug;
   return h.other ? `${one}-and-${d.players.get(h.other)!.slug}` : one;
 }
 
-/** Where a link to a player opens: his first match, or the first that both played in. */
-function firstMatch(d: Data, h: Picked): number {
+/** Where a link opens: a player's first match, the first that both played in, or the first against the club. */
+function firstMatch(d: Data, h: Linked): number {
+  if (h.kind === "opponent") return against(d, h.name)[0];
   const both = h.other ? together(d, h.id, h.other).first : undefined;
   return both ?? d.players.get(h.id)!.first;
 }
 
-/** players is what follows # in the address: "", "de-bruyne" or "de-bruyne-and-rodri". start is a match index, from #match-76. */
+/** players is what follows # in the address: "", "de-bruyne", "de-bruyne-and-rodri" or "against-liverpool". start is a match index, from #match-76. */
 export function ScarfPage({ data, players, start }: { data: Data; players: string; start: number | null }) {
   const [index, setIndex] = useState(0);
   const [highlight, setHighlight] = useState<Highlight>(() => fromSlug(data, players));
@@ -113,7 +123,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
     if (already) show(null); else follow(id);
   };
 
-  // The picked player goes into the address. The story's players don't: the reader didn't pick them.
+  // The picked player or opponent goes into the address. The story's players don't: the reader didn't pick them.
   const slug = toSlug(data, highlight);
   useEffect(() => {
     if (telling) return;
@@ -123,7 +133,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
     location.replace(`#${slug || "man-city"}`);
   }, [slug, telling]);
 
-  // A link opens at its match, or at its player's first. Once the scarf is open, a new address or the back button
+  // A link opens at its match, or at its player's or opponent's first. Once the scarf is open, a new address or the back button
   // only changes who is lit, so the reader keeps his place, unless it asks for a match.
   const arrived = useRef(false);
   useEffect(() => {
@@ -214,7 +224,7 @@ function Needle({ data, match, highlight, look, pick }:
   return <div className="live" aria-hidden="true">
     <div className="loops">
       {stretches(data, match, look).map(s => {
-        const yarn = yarnOf(data, highlight, look, s);
+        const yarn = yarnOf(data, highlight, look, match, s);
         return <span key={s.player} className={yarn && hasEdge(highlight, look) ? "lit" : undefined} onClick={() => pick(s.player)}
           style={{ left: `${s.x * 100}%`, width: `${s.width * 100}%`, backgroundColor: yarn?.yarn ?? "var(--dim)" }} />;
       })}
@@ -263,6 +273,7 @@ function Controls({ data, index, highlight, look, goTo, pick, show, setLook, sha
     <Menus data={data} season={data.matches[index].season} picked={picked} goTo={goTo} show={show} />
     <div className="scroller" ref={scroller} tabIndex={0} role="region" aria-label="Who played">
       <div className="choose">
+        <Opponents data={data} index={index} highlight={highlight} goTo={goTo} show={show} />
         <select id="look" aria-label="Colour the yarn by" value={look} onChange={e => setLook(e.target.value as Look)}>
           <option value="arrival">Colour: arrival</option>
           <option value="position">Colour: position</option>
@@ -271,6 +282,7 @@ function Controls({ data, index, highlight, look, goTo, pick, show, setLook, sha
       </div>
       <Legend look={look} openGuide={openGuide} />
       {picked && <Card data={data} picked={picked} goTo={goTo} share={share} clear={clear} />}
+      {highlight?.kind === "opponent" && <Versus data={data} name={highlight.name} index={index} goTo={goTo} clear={clear} />}
       {highlight?.kind === "season" && <NewPlayers data={data} season={highlight.n} clear={clear} />}
       <Moments data={data} index={index} />
       <WhoPlayed data={data} match={data.matches[index]} look={look} picked={picked} pick={pick} />
@@ -304,6 +316,22 @@ function Menus({ data, season, picked, goTo, show }: { data: Data; season: numbe
   </div>;
 }
 
+/** Lights every match against one club. Unless it's on one already, the scarf moves to the next, or back to the last. */
+function Opponents({ data, index, highlight, goTo, show }: { data: Data; index: number; highlight: Highlight; goTo: GoTo; show: Show }) {
+  const names = useMemo(() => [...new Set(data.matches.map(m => m.opponent))].sort((a, b) => a.localeCompare(b)), [data]);
+  const choose = (name: string) => {
+    show(name ? { kind: "opponent", name } : null);
+    if (!name || data.matches[index].opponent === name) return;
+    const all = against(data, name);
+    goTo(all.find(i => i > index) ?? all.at(-1)!);
+  };
+  return <select id="opponent" aria-label="Show matches against" value={highlight?.kind === "opponent" ? highlight.name : ""}
+    onChange={e => choose(e.target.value)}>
+    <option value="">All opponents</option>
+    {names.map(name => <option key={name}>{name}</option>)}
+  </select>;
+}
+
 /** What the colours on the scarf stand for now. */
 function Legend({ look, openGuide }: { look: Look; openGuide: () => void }) {
   return <p className="legend">
@@ -326,7 +354,7 @@ function WhoPlayed({ data, match, look, picked, pick }:
         const did = [a.goals && plural(a.goals, "goal"), a.assists && plural(a.assists, "assist")].filter(Boolean).join(", ");
         return <li key={a.player}>
           <button onClick={() => pick(a.player)} aria-pressed={a.player === picked?.id || a.player === picked?.other}>
-            <i style={{ background: yarnOf(data, null, look, a)?.yarn ?? "var(--dim)" }} />
+            <i style={{ background: yarnOf(data, null, look, match, a)?.yarn ?? "var(--dim)" }} />
             <span>{player.name}{a.red > 0 && <em>sent off</em>}{did && <small>{did}</small>}</span>
             <b>{a.minutes}<span className="sr"> minutes</span><span aria-hidden="true">′</span></b>
           </button>
@@ -347,6 +375,33 @@ function Moments({ data, index }: { data: Data; index: number }) {
     {events.map(e => <li key={e.text}>{e.trophy && <i className="diamond" />}{e.text}</li>)}
     {after.map(c => <li key={c.date}><small>Then</small> {cupText(c)}</li>)}
   </ul>;
+}
+
+/** City's record against one club, with a button for each match. */
+function Versus({ data, name, index, goTo, clear }: { data: Data; name: string; index: number; goTo: GoTo; clear: () => void }) {
+  const all = against(data, name), matches = all.map(i => data.matches[i]);
+  const count = (what: string) => matches.filter(m => outcome(m) === what).length;
+  const goals = (of: "for" | "against") => matches.reduce((total, m) => total + m[of], 0);
+  return <div className="follow">
+    <div className="head">
+      <h3>Against {name}</h3>
+      <button className="plain" onClick={clear}>Show all</button>
+    </div>
+    <dl>
+      <div><dt>Won</dt><dd>{count("won")}</dd></div>
+      <div><dt>Drawn</dt><dd>{count("drawn")}</dd></div>
+      <div><dt>Lost</dt><dd>{count("lost")}</dd></div>
+      <div><dt>Goals</dt><dd>{goals("for")}–{goals("against")}</dd></div>
+    </dl>
+    <ul className="versus">
+      {matches.map((m, k) => <li key={m.date}>
+        <button className={outcome(m)} aria-pressed={all[k] === index} aria-label={describe(m)} onClick={() => goTo(all[k])}>
+          <b>{m.for}–{m.against}</b>
+          <small>{m.home ? "H" : "A"} {data.seasons[m.season].name.slice(2)}</small>
+        </button>
+      </li>)}
+    </ul>
+  </div>;
 }
 
 function NewPlayers({ data, season, clear }: { data: Data; season: number; clear: () => void }) {

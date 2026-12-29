@@ -92,8 +92,9 @@ export function stretches(d: Data, m: Match, look: Look = "arrival"): Stretch[] 
   });
 }
 /** The colour of a player's yarn in one match, or null when it's faded. */
-export function yarnOf(d: Data, h: Highlight, look: Look, { player, goals }: Pick<Stretch, "player" | "goals">): Yarn | null {
+export function yarnOf(d: Data, h: Highlight, look: Look, m: Match, { player, goals }: Pick<Stretch, "player" | "goals">): Yarn | null {
   const { firstSeason, position } = d.players.get(player)!;
+  if (h?.kind === "opponent" && m.opponent !== h.name) return null;
   if (h?.kind === "season" && firstSeason !== h.n) return null;
   if (h?.kind === "player") {
     // Two compared players get set colours, in case both arrived in the same season.
@@ -104,9 +105,9 @@ export function yarnOf(d: Data, h: Highlight, look: Look, { player, goals }: Pic
   if (look === "goals") return goals ? YARN[KEYS.goals[Math.min(goals, 3) - 1][1]] : null;
   return YARN[firstSeason];
 }
-/** Yarn lit on its own gets a dark edge, so the pale colours still show on a white page. */
+/** Yarn lit on its own gets a dark edge, so the pale colours still show on a white page. An opponent lights whole rows. */
 export function hasEdge(h: Highlight, look: Look): boolean {
-  return h !== null || look === "goals";
+  return look === "goals" || (h !== null && h.kind !== "opponent");
 }
 
 /** One V-shaped stitch as see-through shading, to repeat over the flat colours. */
@@ -146,7 +147,7 @@ interface Pen {
 }
 
 function drawRow({ ctx, cloth, ink, ground, faded }: Pen, d: Data, m: Match, y: number, h: Highlight, look: Look, texture: CanvasPattern) {
-  const row = stretches(d, m, look).map(s => ({ x: s.x * cloth, width: s.width * cloth, yarn: yarnOf(d, h, look, s) }));
+  const row = stretches(d, m, look).map(s => ({ x: s.x * cloth, width: s.width * cloth, yarn: yarnOf(d, h, look, m, s) }));
   for (const { x, width, yarn } of row) {
     ctx.fillStyle = yarn?.yarn ?? faded;
     ctx.fillRect(x, y, width, ROW);
@@ -228,7 +229,7 @@ export function drawStrip(ctx: CanvasRenderingContext2D, d: Data, h: Highlight,
   d.matches.forEach((m, i) => {
     const y = box.y + i * box.row;
     for (const s of stretches(d, m)) {
-      const x = box.x + s.x * box.width, width = s.width * box.width, lit = yarnOf(d, h, "arrival", s);
+      const x = box.x + s.x * box.width, width = s.width * box.width, lit = yarnOf(d, h, "arrival", m, s);
       ctx.fillStyle = lit?.yarn ?? FAINT[d.players.get(s.player)!.firstSeason];
       ctx.fillRect(x, y, width, box.row);
       if (lit && isPale(lit)) {

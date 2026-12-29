@@ -75,7 +75,8 @@ export function HowToRead({ data, goTo }: { data: Data; goTo: (match: number) =>
       <div><dt><i className="diamond" />Diamond</dt><dd>City won a trophy, in this match or in a cup just before or after it.</dd></div>
       <div>
         <dt><i className="sign grey" />Grey</dt>
-        <dd>You’re following someone, so everyone else fades. If you compare two players, the first turns claret and the second blue.</dd>
+        <dd>You’re following someone, so everyone else fades. If you compare two players, the first turns claret and the second
+          blue. Picking an opponent fades every other match.</dd>
       </div>
     </dl>
     <p><button className="plain" onClick={() => goTo(index)}>Find this row on the scarf</button></p>

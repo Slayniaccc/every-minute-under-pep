@@ -155,7 +155,7 @@
 .moments { display: grid; gap: 3px; padding: 2px 0 8px; font-size: .97rem; line-height: 1.35 }
 .moments small { font-size: .86rem; color: var(--soft) }
 
-/* The card for a player, a pair or a season's new players */
+/* The card for a player, a pair, an opponent or a season's new players */
 .follow { padding-block: 4px 12px; font-size: .97rem }
 .follow .head { display: flex; align-items: center; gap: 16px }
 .follow h3 { flex: 1; font-size: 1.35rem }
@@ -171,6 +171,19 @@
 .follow thead th { font-size: .88rem; color: var(--soft) }
 .follow tbody th { font-weight: 600 }
 .follow tbody .sub { padding-top: 10px; font-size: .88rem; font-weight: 400; color: var(--soft) }
+
+/* Every match against one club */
+.versus { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-top: 8px }
+.versus button {
+  display: grid; place-content: center; width: 100%; min-height: 48px; padding: 4px 0;
+  border: 0; line-height: 1.15; text-align: center;
+}
+.versus b { font: 700 1.1rem var(--display) }
+.versus small { font-size: .78rem }
+.versus .won { background: #abd0f1; color: #22050f }
+.versus .drawn { background: var(--dim); color: var(--ink) }
+.versus .lost { background: #80203f; color: #fff }
+.versus [aria-pressed="true"] { box-shadow: inset 0 0 0 3px }
 
 /* Under the scarf */
 .after { display: grid; gap: 56px; padding-block: 56px }

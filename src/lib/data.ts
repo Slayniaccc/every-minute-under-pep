@@ -119,6 +119,11 @@ export function firstTeamShare(d: Data, season: number): number {
   return first / all * 100;
 }
 
+/** The indexes of City's matches against one club. */
+export function against(d: Data, opponent: string): number[] {
+  return d.matches.flatMap((m, i) => m.opponent === opponent ? [i] : []);
+}
+
 /** The index of a season's last match. */
 export function lastOfSeason(d: Data, n: number): number {
   return d.matches.findLastIndex(m => m.season === n);

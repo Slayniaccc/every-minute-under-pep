@@ -58,7 +58,7 @@ describe("players", () => {
     for (const slug of slugs) {
       expect(slug).toMatch(/^[a-z]+(-[a-z]+)*$/);
       // These already mean something in a link.
-      expect(slug).not.toMatch(/^(man-city|seasons|players|(season|match|player|title-race)-.*)$|-and-/);
+      expect(slug).not.toMatch(/^(man-city|seasons|players|(season|match|player|title-race|against)-.*)$|-and-/);
     }
   });
 

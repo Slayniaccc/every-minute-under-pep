@@ -81,8 +81,12 @@ export interface Data {
 }
 
 export interface Yarn { name: string; yarn: string; text: string }
-/** What is lit on the scarf: one player, two players, a season's new players, or everyone. */
-export type Highlight = { kind: "player"; id: string; other?: string } | { kind: "season"; n: number } | null;
+/** What is lit on the scarf: one player, two players, a season's new players, the matches against one club, or everything. */
+export type Highlight =
+  | { kind: "player"; id: string; other?: string }
+  | { kind: "season"; n: number }
+  | { kind: "opponent"; name: string }
+  | null;
 export type Picked = Extract<Highlight, { kind: "player" }>;
 /** What the yarn's colour stands for. */
 export type Look = "arrival" | "position" | "goals";
