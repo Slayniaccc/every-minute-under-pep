@@ -1,52 +1,30 @@
 # Every Minute Under Pep
 
-All 380 of Man City's league matches under Pep Guardiola, 13 August 2016 to 24 May 2026, drawn as one long football scarf. Each row is a match. Each stretch of yarn is a player, as wide as the minutes he played, coloured by his first league season under Pep.
+All 380 of Man City's league matches under Pep Guardiola, knitted into one football scarf. Each row is a match. Each stretch of yarn is a player, as wide as the minutes he played and coloured by the season he arrived. Scroll down and the team of 2016 fades from dark claret to sky blue.
 
-![The scarf at City 3–2 Aston Villa in May 2022, with claret rows giving way to pink and ice blue, beside a panel listing who played](screenshots/scarf.png)
+![Scrolling down the scarf, from dark claret to sky blue](docs/scarf.gif)
 
-Here the needle is on the day City won the 2021/22 title. The panel shows who played, for how long, and who scored. A gold diamond is a trophy. A red mark is a sending-off, and the white gap beside it is the minutes lost.
+## What you can do
 
-| Address | What it shows |
-|---|---|
-| (none) or `#man-city` | The scarf, a match panel, and a story that travels down it |
-| `#de-bruyne` | The scarf with one player's yarn lit |
-| `#de-bruyne-and-rodri` | Two players compared |
-| `#match-76` | The scarf at one match |
-| `#seasons` | All ten seasons, the trophies and the top players |
-| `#season-2017-18` | One season: league place after every match, cups, players and transfers |
-| `#players` | Everyone on the scarf, with search and filters |
-| `#player-de-bruyne` | One player: who he is, his transfers and his record |
-| `#title-race-2018-19` | Change any result and see who wins the league |
+- **Play the story:** a trip down the scarf that stops at 13 big moments.
+- **Follow a player**, compare two, or pick an opponent and light up every match against them.
+- **Change the colours:** by arrival, position or goals.
+- **Read a season:** City's place after every match, the cup runs, transfers and who came and went.
+- **Look up a player:** his transfers, and his record in every competition.
+- **Change a result** and see who would have won the league.
+- **Save a player's scarf** as a picture.
 
-Any other address shows the scarf. One or two players can also be saved as a picture.
+| The scarf, by position | A season | A player |
+|---|---|---|
+| ![The scarf coloured by position](docs/scarf.jpg) | ![The 2017/18 season page](docs/season.jpg) | ![De Bruyne's page](docs/player.jpg) |
 
-## What it looks like
+## Three problems worth explaining
 
-These were taken without the two data files that [aren't in git](#the-data), so your copy will look the same.
+**Keeping the scarf and the panel in step.** The metal needle stays still while the scarf moves under it, and the panel shows the match on the needle. It's tempting to store the current match and move both to it. Instead, the needle's position on screen *is* the current match. The slider, buttons and menus only scroll the page, so the two can't disagree. The needle is `position: sticky`, which lets the first and last rows reach it too.
 
-**The start page** explains the colours before you reach the scarf. Dark claret is the 2016/17 team, and each later season's new players get their own colour.
+**A story that kept pausing itself.** Scrolling by hand should pause the story. But a trackpad keeps sending scroll events after your fingers have stopped, so pressing Play straight after scrolling paused it at once. The page now ignores scrolling that was already under way, and pauses only on a clear new movement.
 
-![The start page, with its title in knitted letters, the Play the story button and the start of the colour key](screenshots/start.png)
-
-**Two players compared.** De Bruyne's yarn is claret, Rodri's is blue, and everyone else fades to grey. The panel counts the matches they both played in.
-
-![The scarf with only De Bruyne and Rodri lit, and a table of their matches, minutes and goals](screenshots/compare.png)
-
-**One season.** The line is City's league place after each match. The bars are the results: up for a win, down for a defeat, short for a draw.
-
-![The 2017/18 page: champions with 100 points, and a chart that reaches first place early and stays there](screenshots/season.png)
-
-**One player.** His record, why his yarn is that colour, and where he appears in all 380 matches.
-
-![De Bruyne's page: 260 league matches, 65 goals, and a small scarf with his yarn picked out](screenshots/player.png)
-
-**The title race.** Turn one of City's 2018/19 wins into a draw and Liverpool are champions by a point.
-
-![The 2018/19 table after one changed result, with Liverpool first on 97 points and Manchester City second on 96](screenshots/title-race.png)
-
-**On a phone,** the match panel sits under the scarf.
-
-<img src="screenshots/phone.png" width="300" alt="The scarf on a phone, with the match panel filling the bottom of the screen">
+**Data that no single source has.** Results, minutes and cup matches come from places that spell names differently and sometimes disagree. The scripts match players between them, and stop if something doesn't fit: a match without its result, more cup goals than City scored, or a player whose matches don't agree with the league data. The tests then check points and places against the real tables.
 
 ## Run it
 
@@ -55,24 +33,34 @@ You need Node 22.12, 24 or 26.
 ```sh
 npm install
 npm run dev      # work on it
-npm test         # check the facts and sums
+npm test         # check the data and the sums
 npm run build    # check the types and build to dist/
-npm run preview  # serve the build
 ```
 
-`dist/` is a static site with relative paths, so it can be hosted in any folder.
-
-**Before hosting a build made on a computer that has them, delete `dist/cup-players.json` and `dist/profiles.json`.** Vite copies everything in `public/` into `dist/`, and these two shouldn't be shared: see [The data](#the-data).
+`dist/` is a static site that works from any folder. To publish it on GitHub Pages, set Settings, Pages, Source to "GitHub Actions", then run the Deploy workflow. Link previews need the full address, which is in `.env`.
 
 GitHub runs the build and tests on every push and pull request.
 
+## Links into the page
+
+| Link | Shows |
+|---|---|
+| `#de-bruyne`, `#de-bruyne-and-rodri` | One player, or two compared |
+| `#against-liverpool` | Every match against one club |
+| `#match-76` | One match |
+| `#seasons`, `#season-2017-18` | All seasons, or one |
+| `#players`, `#player-de-bruyne` | All players, or one |
+| `#title-race-2018-19` | The title race |
+
+Any other address shows the whole scarf.
+
 ## The code
 
-It uses React, TypeScript, Vite and plain CSS. In `src/`:
+It uses React 19, TypeScript, Vite and plain CSS, with the scarf drawn on canvas. No UI, chart or state library. In `src/`:
 
 - `App.tsx`: reads the address, loads the data, and shows the title, menu, page and footer.
 - `pages/`
-  - `ScarfPage.tsx`: the scarf, its needle and the match panel. `Guide.tsx` is the colour key and how to read a row.
+  - `ScarfPage.tsx`: the scarf, its needle and the match panel. `Guide.tsx` is the "How to read this" window.
   - `SeasonPage.tsx`, `PlayersPage.tsx`, `PlayerPage.tsx`, `RacePage.tsx`: the other pages.
 - `story/`
   - `story.ts`, `useStory.ts`, `StoryPanel.tsx`: the story's stops, its travel and its controls.
@@ -82,57 +70,53 @@ It uses React, TypeScript, Vite and plain CSS. In `src/`:
   - `hooks.ts`: draws a canvas again when its width or the theme changes.
   - `data.ts`: loads the data and works out each player's totals, longest run and link name.
   - `cups.ts`: cup runs, and each player's matches and goals in every competition.
-  - `profiles.ts`: positions, ages and transfers in words.
+  - `profiles.ts`: ages and transfers in words.
   - `moments.ts`: hat-tricks, debuts, goodbyes, title days and trophies, worked out from the data.
   - `race.ts`: the league table, and the wins that decided the title.
   - `chapters.ts`: the words for each season.
   - `types.ts`: the shapes that more than one file uses.
 - `styles/`: `base.css` is for every page. The others are named after what they style.
 
-`tests/` checks the data and the sums against known facts, such as points and league places.
-
-The needle's position on the screen sets the current match. The slider, buttons and menus only scroll the page, so the panel always shows the match on the needle.
+`tests/` checks the data, the scarf and every figure in the written parts.
 
 ## The data
 
-The site reads these files from `public/`:
+The site reads these files from `public/`. It still works if either of the last two doesn't load, with less on it.
 
 | File | What it holds | Made by |
 |---|---|---|
 | `clubs/man-city.json` | City's league matches, with each player's minutes, goals and assists | `clubs.py` |
 | `results.json` | Every Premier League result in the ten seasons | `clubs.py` |
 | `cups.json` | City's cup and European results | `cups.py` |
-| `cup-players.json` | Each player's cup matches and goals | `cup_players.py` |
-| `profiles.json` | Each player's position, birthplace, height and transfers | `cup_players.py` |
+| `cup-players.json` | Each player's cup matches and goals | `players.py`, from `data/cup-apps.txt` |
+| `profiles.json` | Each player's position, country, birthplace and transfers | `players.py`, from `data/players.txt` |
 
-**The last two aren't in git.** They come from Transfermarkt data in a project that states no licence, so they aren't shared here. The site works without them, but leaves out transfers, player details and cup records. The tests that need them are skipped.
-
-The scripts are in `scripts/`. To make the data again, with Python 3.9 or later, run them from the main folder:
+To make them again, with Python 3.9 or later, run the scripts from the main folder. `FOLDER` is a copy of [openfootball/players](https://github.com/openfootball/players).
 
 ```sh
 python3 scripts/clubs.py
 mv clubs/man-city.json public/clubs/
 mv results.json public/
 python3 scripts/cups.py
-python3 scripts/cup_players.py FOLDER
+python3 scripts/players.py FOLDER
 ```
 
 `clubs.py` also writes `summary.json` and files for other clubs in `clubs/`. The site doesn't use them, so delete them. Downloads are kept in `raw/`. `scripts/names.json` holds clearer player names.
-
-`FOLDER` must hold `player_performances.csv`, `transfer_history.csv` and `player_profiles.csv`, all from football-datasets. There, each is in its own folder under `datalake/transfermarkt/`, so copy all three into one folder. Install [Git LFS](https://git-lfs.com) before cloning it. Without it you get small pointer files in place of the data.
 
 Some things to know about the numbers:
 
 - Assists follow the fantasy game, which counts more than the official record.
 - The data has each player's minutes, but not when he was on the pitch.
-- Transfer fees are estimates.
+- Fees are in pounds, as reported at the time. Clubs joined before 2016 have a year and no fee.
+- A few cup totals on Wikipedia didn't add up, by one or two matches. Those were corrected from the row totals or a second source.
 - In 2023/24 the league took 8 points from Everton and 4 from Nottingham Forest. The tables include this.
 
 ## Credits and licences
 
-- **Results:** [openfootball](https://github.com/openfootball), public domain (CC0). Cup matches it lacks are from Wikipedia and match reports.
-- **Minutes, goals and assists:** [Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) by Vaastav Anand. The code has an MIT licence. Its licence file says the data belongs to the Premier League's fantasy game and Understat.
-- **Cup records by player, profiles and transfers:** [football-datasets](https://github.com/salimt/football-datasets) by Salim Tasan, from Transfermarkt. No licence stated, so ask its author before using this data. Cup records for 2025/26 are from Wikipedia, checked against FBref and StatCity. Transfers from January 2026 are from Wikipedia.
+- **Results:** [openfootball](https://github.com/openfootball/football.json), public domain. Missing cup matches are from Wikipedia and match reports.
+- **League minutes, goals and assists:** [Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) by Vaastav Anand. The code has an MIT licence. Its licence file says the data belongs to the Premier League's fantasy game and Understat. Not for commercial use.
+- **Positions, countries, transfers, fees and cup totals for each player:** Wikipedia's Manchester City season pages, 2016–17 to 2025–26. `data/`, `public/profiles.json` and `public/cup-players.json` are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Most birth dates and places:** [openfootball/players](https://github.com/openfootball/players), public domain.
 - **Fonts:** Barlow and Barlow Semi Condensed, SIL Open Font License 1.1.
 
 A fan project. Not connected with Manchester City or the Premier League.
