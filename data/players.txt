@@ -1,0 +1,88 @@
+# Who everyone is and his transfers. Position, country, transfers and fees are from Wikipedia's Manchester City season pages (CC BY-SA 4.0).
+# Name | position | country | moves. A birth date and place can follow, for players who aren't in github.com/openfootball/players or share a name with someone there.
+# Moves: date type club fee-in-millions-of-pounds. Clubs joined before 2016 have a year only, and no fee.
+Kolarov | left-back | Serbia | 2010 signed Lazio; 2017-07-22 left Roma 5.25
+Sagna | right-back | France | 2014 signed Arsenal; 2017-07-01 left
+David Silva | attacking midfielder | Spain | 2010 signed Valencia; 2020-08-15 left Real Sociedad
+Delph | central midfielder | England | 2015 signed Aston Villa; 2019-07-15 left Everton 10
+Fernandinho | central midfielder | Brazil | 2013 signed Shakhtar Donetsk; 2022-07-01 left Athletico Paranaense | 1985-05-04 | Londrina
+Clichy | left-back | France | 2011 signed Arsenal; 2017-07-01 left İstanbul Başakşehir
+Navas | right midfielder | Spain | 2013 signed Sevilla; 2017-07-01 left Sevilla | 1985-11-21 | Los Palacios y Villafranca
+Stones | centre-back | England | 2016-08-09 signed Everton 47.5; 2026-07-30 left Inter
+Iheanacho | striker | Nigeria | 2014 academy; 2017-08-03 left Leicester City 25
+De Bruyne | attacking midfielder | Belgium | 2015 signed Wolfsburg; 2025-06-30 left Napoli
+Nolito | left winger | Spain | 2016-07-01 signed Celta Vigo 13.8; 2017-07-16 left Sevilla 7.65 | 1986-10-15 | Sanlúcar de Barrameda
+Sterling | winger | England | 2015 signed Liverpool; 2022-07-13 left Chelsea 47.5 | 1994-12-08 | Kingston
+Agüero | striker | Argentina | 2011 signed Atlético Madrid; 2021-07-01 left Barcelona
+Caballero | goalkeeper | Argentina | 2014 signed Málaga; 2017-07-01 left Chelsea | 1981-09-28 | Santa Elena
+Aleix García | central midfielder | Spain | 2015 academy; 2017-08-01 loan Girona; 2018-07-09 loan Girona; 2019-09-02 loan Mouscron
+Bravo | goalkeeper | Chile | 2016-08-25 signed Barcelona 15.4; 2020-08-15 left Real Betis
+Fernando | defensive midfielder | Brazil | 2014 signed Porto; 2017-08-04 left Galatasaray 4.75 | 1987-07-25 | Alto Paraíso de Goiás
+Gündogan | central midfielder | Germany | 2016-06-01 signed Borussia Dortmund 20; 2023-06-30 left Barcelona; 2024-08-23 signed Barcelona; 2025-09-02 left Galatasaray
+Otamendi | centre-back | Argentina | 2015 signed Valencia; 2020-09-29 left Benfica 13.7
+Zabaleta | right-back | Argentina | 2008 signed Espanyol; 2017-07-01 left West Ham United
+Yaya Touré | central midfielder | Ivory Coast | 2010 signed Barcelona; 2018-07-01 left Olympiacos
+Kompany | centre-back | Belgium | 2008 signed Hamburg; 2019-07-01 left Anderlecht
+Sané | winger | Germany | 2016-08-02 signed Schalke 37; 2020-07-03 left Bayern Munich 54.8 | 1996-01-11 | Essen
+Gabriel Jesus | striker | Brazil | 2017-01-19 signed Palmeiras 27; 2022-07-04 left Arsenal 45
+Nasri | midfielder | France | 2011 signed Arsenal; 2016-08-31 loan Sevilla; 2017-08-21 left Antalyaspor 2
+Bernardo Silva | midfielder | Portugal | 2017-07-01 signed Monaco 43; 2026-07-01 left Real Madrid | 1994-08-10 | Lisbon
+Danilo | right-back | Brazil | 2017-07-23 signed Real Madrid 26.5; 2019-08-07 left Juventus 34.1 | 1991-07-15 | Bicas
+Ederson | goalkeeper | Brazil | 2017-07-01 signed Benfica 34.9; 2025-09-02 left Fenerbahçe 12 | 1993-08-17 | Osasco
+Walker | right-back | England | 2017-07-14 signed Tottenham Hotspur 45; 2025-01-24 loan AC Milan; 2025-07-05 left Burnley 5
+Eliaquim Mangala | centre-back | France | 2014 signed Porto; 2016-08-31 loan Valencia; 2018-01-31 loan Everton; 2019-08-12 left Valencia
+Zinchenko | left-back | Ukraine | 2016-07-04 signed Ufa 1.7; 2016-08-26 loan PSV Eindhoven; 2022-07-22 left Arsenal 30 | 1996-12-15 | Radomyshl
+Foden | attacking midfielder | England | academy
+Brahim Díaz | attacking midfielder | Morocco | academy; 2019-01-06 left Real Madrid 15.5
+Laporte | centre-back | Spain | 2018-01-30 signed Athletic Bilbao 57; 2023-08-24 left Al-Nassr 23.6
+Mendy | left-back | France | 2017-07-24 signed Monaco 49.3; 2023-06-30 left Lorient
+Nmecha | forward | Germany | academy; 2018-08-09 loan Preston North End; 2019-08-03 loan Wolfsburg; 2020-01-03 loan Middlesbrough; 2021-07-16 left Wolfsburg 11.7 | 1998-12-14 | Hamburg
+Mahrez | right winger | Algeria | 2018-07-10 signed Leicester City 60; 2023-07-28 left Al-Ahli 30 | 1991-02-21 | Sarcelles
+Rodri | defensive midfielder | Spain | 2019-07-04 signed Atlético Madrid 62.8; 2026-08-18 left Barcelona 65.4 | 1996-06-22 | Madrid
+Cancelo | full-back | Portugal | 2019-08-07 signed Juventus 60; 2023-01-31 loan Bayern Munich; 2023-09-01 loan Barcelona; 2024-08-27 left Al-Hilal 21
+Eric García | centre-back | Spain | academy; 2021-07-01 left Barcelona
+Angeliño | left-back | Spain | academy; 2017-01-01 loan Girona; 2017-01-31 loan Mallorca; 2017-07-04 loan NAC Breda; 2018-06-15 left PSV Eindhoven 5; 2019-07-03 signed PSV Eindhoven 5.35; 2020-01-31 loan RB Leipzig; 2021-02-12 left RB Leipzig 16.3 | 1997-01-04 | Coristanco
+Doyle | midfielder | England | academy; 2021-08-31 loan Hamburg; 2022-01-20 loan Cardiff City; 2022-07-04 loan Sheffield United; 2023-09-01 loan Wolverhampton Wanderers; 2024-07-01 left Wolverhampton Wanderers 4.3
+Ferran Torres | forward | Spain | 2020-08-04 signed Valencia 20.75; 2022-01-01 left Barcelona 55.6 | 2000-02-29 | Foios
+Aké | centre-back | Netherlands | 2020-08-05 signed Bournemouth 40; 2026-07-03 left Fenerbahçe 7
+Delap | striker | England | academy; 2022-08-18 loan Stoke City; 2023-01-12 loan Preston North End; 2023-07-02 loan Hull City; 2024-07-13 left Ipswich Town 15
+Rúben Dias | centre-back | Portugal | 2020-09-29 signed Benfica 62.1
+Steffen | goalkeeper | United States | 2019-07-09 signed Columbus Crew 7; 2019-07-09 loan Fortuna Düsseldorf; 2022-07-19 loan Middlesbrough; 2024-01-04 left Colorado Rapids
+Carson | goalkeeper | England | 2019-08-08 borrowed Derby County; 2021-07-19 signed Derby County; 2025-06-30 left
+Grealish | winger | England | 2021-08-05 signed Aston Villa 100; 2025-08-12 loan Everton
+Palmer | attacking midfielder | England | academy; 2023-09-01 left Chelsea 42.5 | 2002-05-06 | Manchester
+McAtee | midfielder | England | academy; 2022-08-04 loan Sheffield United; 2023-09-01 loan Sheffield United; 2025-08-16 left Nottingham Forest 30
+Kayky | winger | Brazil | 2021-08-31 signed Fluminense 8.64; 2022-08-13 loan Paços de Ferreira; 2023-01-13 loan Bahia; 2024-08-26 loan Sparta Rotterdam; 2025-02-07 loan Bahia; 2025-06-30 left Bahia
+Egan-Riley | defender | England | academy; 2022-07-01 left Burnley 0.35
+Phillips | defensive midfielder | England | 2022-07-04 signed Leeds United 42; 2024-01-26 loan West Ham United; 2024-08-16 loan Ipswich Town; 2026-02-02 loan Sheffield United; 2026-08-11 loan Sheffield United
+Haaland | striker | Norway | 2022-07-01 signed Borussia Dortmund 51.2 | 2000-07-21 | Leeds
+Julián Álvarez | striker | Argentina | 2022-01-31 signed River Plate 14.1; 2022-01-31 loan River Plate; 2024-08-12 left Atlético Madrid 81.5
+Rico Lewis | right-back | England | academy
+Sergio Gómez | left-back | Spain | 2022-08-16 signed Anderlecht 11; 2024-07-12 left Real Sociedad 8.4
+Akanji | centre-back | Switzerland | 2022-09-01 signed Borussia Dortmund 15; 2025-09-02 loan Inter; 2026-07-01 left Inter 13
+Perrone | midfielder | Argentina | 2023-01-23 signed Vélez Sarsfield 8.2; 2023-08-23 loan Las Palmas; 2024-08-25 loan Como; 2025-07-18 left Como 13
+Ortega | goalkeeper | Germany | 2022-07-01 signed Arminia Bielefeld; 2026-02-01 left Nottingham Forest 0.5
+Charles | midfielder | Northern Ireland | academy; 2023-07-12 left Southampton 10.5
+Kovačić | central midfielder | Croatia | 2023-06-27 signed Chelsea 25
+Gvardiol | centre-back | Croatia | 2023-08-05 signed RB Leipzig 77.5
+Bobb | right winger | Norway | academy; 2026-01-30 left Fulham 27
+Doku | winger | Belgium | 2023-08-24 signed Rennes 55.5
+Matheus Nunes | midfielder | Portugal | 2023-09-01 signed Wolverhampton Wanderers 53
+Savinho | right winger | Brazil | 2024-07-18 signed Troyes 21; 2026-08-25 left Tottenham Hotspur 75 | 2004-04-10
+Simpson-Pusey | defender | England | academy; 2025-08-05 loan Celtic; 2026-01-06 loan 1. FC Köln; 2026-07-01 left 1. FC Köln 4.65
+O’Reilly | midfielder | England | academy
+Mubama | forward | England | 2024-08-30 signed West Ham United 2; 2025-07-05 loan Stoke City; 2026-08-11 loan Southampton
+Khusanov | centre-back | Uzbekistan | 2025-01-20 signed Lens 33.6
+Marmoush | striker | Egypt | 2025-01-23 signed Eintracht Frankfurt 59; 2026-08-27 loan Tottenham Hotspur
+Nico González | defensive midfielder | Spain | 2025-02-03 signed Porto 50; 2026-08-26 left Newcastle United 48
+Vitor Reis | centre-back | Brazil | 2025-01-21 signed Palmeiras 29.6; 2025-08-08 loan Girona | 2006-01-12
+Echeverri | attacking midfielder | Argentina | 2024-01-25 signed River Plate 12.5; 2024-01-25 loan River Plate; 2025-08-21 loan Bayer Leverkusen; 2026-01-18 loan Girona | 2006-01-02
+Reijnders | midfielder | Netherlands | 2025-06-11 signed AC Milan 46.3; 2026-08-19 left Al Qadsiah 52
+Aït-Nouri | left-back | Algeria | 2025-06-09 signed Wolverhampton Wanderers 31.8
+Trafford | goalkeeper | England | academy; 2021-07-01 loan Accrington Stanley; 2022-01-13 loan Bolton Wanderers; 2022-06-15 loan Bolton Wanderers; 2023-07-20 left Burnley 15; 2025-07-29 signed Burnley 31; 2026-08-06 left Leeds United 45
+Cherki | attacking midfielder | France | 2025-06-10 signed Lyon 34
+Donnarumma | goalkeeper | Italy | 2025-09-02 signed Paris Saint-Germain 26
+Mukasa | midfielder | England | academy; 2026-02-02 loan Leicester City; 2026-08-21 loan West Ham United
+Alleyne | defender | England | academy; 2025-08-08 loan Watford; 2026-08-14 loan Burnley
+Semenyo | winger | Ghana | 2026-01-09 signed Bournemouth 64
+Guéhi | centre-back | England | 2026-01-19 signed Crystal Palace 20

@@ -31,6 +31,8 @@ export interface Player {
 }
 
 export type CupId = "cl" | "fa" | "lc" | "cs" | "sc" | "cw";
+/** "ot" is the Community Shield, Super Cup and Club World Cup together, for seasons where the source doesn't split them. */
+export type CountedCup = CupId | "ot";
 export interface CupMatch {
   season: number;
   comp: CupId;
@@ -45,22 +47,20 @@ export interface CupMatch {
 }
 /** public/cup-players.json: [matches, goals] by player, season and cup. Ids starting with x never played in the league. */
 export interface CupPlayers {
-  players: Record<string, { name: string; cups: Record<string, Partial<Record<CupId, [number, number]>>> }>;
+  players: Record<string, { name: string; cups: Record<string, Partial<Record<CountedCup, [number, number]>>> }>;
 }
 export interface Total { matches: number; goals: number }
 export interface PlayerTotal extends Total { id: string; name: string }
 export interface CupRun { comp: CupId; matches: CupMatch[]; won: boolean; reached: string }
 
 export type MoveType = "academy" | "signed" | "borrowed" | "loan" | "left";
-/** A transfer. Fees are in millions: euros from Transfermarkt, pounds from Wikipedia. */
-export interface Move { date: string; type: MoveType; club: string; eur?: number; gbp?: number }
+/** A transfer. Fees are in millions of pounds. The date can be a year alone, or empty for the academy. */
+export interface Move { date: string; type: MoveType; club: string; gbp?: number }
 export interface Profile {
-  position: string; // "Left-Back", "Attacking Midfield"
-  born: string;
+  position: string; // "left-back", "attacking midfielder"
+  born: string; // "" if not known, like place
   place: string;
   nation: string;
-  height: number; // cm, 0 if not known
-  foot: string;
   moves: Move[];
 }
 
@@ -75,7 +75,7 @@ export interface Data {
   matches: Match[];
   cups: CupMatch[];
   league: LeagueSeason[];
-  /** These two are empty when their files are missing: they aren't in git. */
+  /** These two are empty when their files don't load. */
   cupPlayers: CupPlayers;
   profiles: Record<string, Profile>;
 }

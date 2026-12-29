@@ -7,7 +7,7 @@ import {
 import { ColourKey, HowToRead } from "./Guide";
 import { useRedraw } from "../lib/hooks";
 import { momentsAt } from "../lib/moments";
-import { arrival, departure, moveText, role } from "../lib/profiles";
+import { arrival, departure, moveText } from "../lib/profiles";
 import { GUTTER, PAIR, ROW, YARN, bandAt, drawScarf, matchAt, rowTop, scarfHeight, stretches, yarnOf } from "../lib/scarf";
 import { ShareDialog } from "../story/share";
 import { buildStory } from "../story/story";
@@ -377,12 +377,12 @@ function PlayerCard({ data, player, goTo, share, clear }: CardProps & { player: 
   </div>;
 }
 
-/** "Attacking midfielder from Belgium. Signed from Wolfsburg for about €76 million, 2015. Left for Napoli, 2025." */
+/** "Attacking midfielder from Belgium. Signed from Wolfsburg, 2015. Left for Napoli, 2025." */
 function whoHeIs(p: Profile): string {
-  const job = role(p);
+  const job = p.position;
   const nation = ["Netherlands", "United States"].includes(p.nation) ? `the ${p.nation}` : p.nation;
   const left = departure(p);
-  const moves = [arrival(p), ...(left ? [left] : [])].map(m => ` ${moveText(m)}, ${m.date.slice(0, 4)}.`);
+  const moves = [arrival(p), ...(left ? [left] : [])].map(m => ` ${[moveText(m), m.date.slice(0, 4)].filter(Boolean).join(", ")}.`);
   return `${job[0].toUpperCase()}${job.slice(1)} from ${nation}.${moves.join("")}`;
 }
 

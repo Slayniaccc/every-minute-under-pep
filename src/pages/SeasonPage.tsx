@@ -4,7 +4,7 @@ import { CUPS, cupNote, cupRuns, cupScore, cupScorers, cupWon, everything } from
 import { describe, formatDate, number, ordinal, outcome, place, plural, seasonLink } from "../lib/data";
 import { useRedraw } from "../lib/hooks";
 import { momentsAt, places } from "../lib/moments";
-import { fee, movesIn, role } from "../lib/profiles";
+import { fee, movesIn } from "../lib/profiles";
 import { YARN } from "../lib/scarf";
 import type { CupMatch, CupRun, Data, Match, MoveType, Player, PlayerTotal } from "../lib/types";
 
@@ -278,7 +278,7 @@ function Players({ data, n, matches }: { data: Data; n: number; matches: Match[]
 
   const arrived = league.filter(t => t.p.firstSeason === n).sort((a, b) => b.minutes - a.minutes);
   const left = league.filter(t => data.matches[t.p.last].season === n).sort((a, b) => b.p.minutes - a.p.minutes);
-  const job = (p: Player) => data.profiles[p.id] ? `${role(data.profiles[p.id])}, ` : "";
+  const job = (p: Player) => data.profiles[p.id] ? `${data.profiles[p.id].position}, ` : "";
 
   return <section>
     <h2>The players</h2>
@@ -331,8 +331,8 @@ function Transfers({ data, n }: { data: Data; n: number }) {
       {deals("Left", "left", "to")}
       {deals("Out on loan", "loan", "to")}
     </div>
-    <p className="note">Fees are estimates, from Transfermarkt or, for 2026, Wikipedia. If there’s no figure, he moved for
-      free or the fee isn’t known.</p>
+    <p className="note">Fees are from Wikipedia, as reported at the time. If there’s no figure, he moved for free or the fee
+      isn’t known.</p>
   </section>;
 }
 

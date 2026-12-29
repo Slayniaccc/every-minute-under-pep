@@ -1,4 +1,4 @@
-import type { CupId, CupMatch, CupRun, Data, PlayerTotal, Total } from "./types";
+import type { CountedCup, CupId, CupMatch, CupRun, Data, PlayerTotal, Total } from "./types";
 import { outcome } from "./data";
 
 /** The name of each cup, in the order pages list them. */
@@ -10,6 +10,9 @@ export const CUPS: Record<CupId, string> = {
   sc: "Super Cup",
   cw: "Club World Cup",
 };
+
+/** The cups that are one or a few matches. They are counted together, because some seasons aren't split. */
+export const ONE_OFFS: CountedCup[] = ["cs", "sc", "cw", "ot"];
 
 export function cupWon(c: CupMatch): boolean {
   return c.pens ? c.pens[0] > c.pens[1] : outcome(c) === "won";
@@ -35,13 +38,13 @@ export function cupText(c: CupMatch): string {
   return `${title}: City ${cupScore(c)} ${c.opponent}${note && `, ${note}`}`;
 }
 
-/** A player's matches and goals outside the league, for one season, one cup, or all of them. */
-export function cupTotal(d: Data, id: string, season?: number, comp?: CupId): Total {
+/** A player's matches and goals outside the league, for one season, some of the cups, or all of them. */
+export function cupTotal(d: Data, id: string, season?: number, only?: CountedCup[]): Total {
   const total = { matches: 0, goals: 0 };
   for (const [n, cups] of Object.entries(d.cupPlayers.players[id]?.cups ?? {})) {
     if (season !== undefined && Number(n) !== season) continue;
     for (const [cup, [matches, goals]] of Object.entries(cups)) {
-      if (comp && cup !== comp) continue;
+      if (only && !only.includes(cup as CountedCup)) continue;
       total.matches += matches;
       total.goals += goals;
     }
@@ -71,7 +74,7 @@ export function everything(d: Data, season?: number): PlayerTotal[] {
 /** The scorers in one cup run, most goals first. */
 export function cupScorers(d: Data, season: number, comp: CupId): { name: string; goals: number }[] {
   return Object.entries(d.cupPlayers.players)
-    .map(([id, { name }]) => ({ name, goals: cupTotal(d, id, season, comp).goals }))
+    .map(([id, { name }]) => ({ name, goals: cupTotal(d, id, season, [comp]).goals }))
     .filter(p => p.goals > 0)
     .sort((a, b) => b.goals - a.goals);
 }

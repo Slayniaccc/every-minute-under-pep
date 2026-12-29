@@ -1,22 +1,15 @@
 import type { Data, Move, MoveType, Player, Profile } from "./types";
 import { formatDate } from "./data";
 
-/** "attacking midfielder", in lower case. */
-export function role(p: Profile): string {
-  return p.position.toLowerCase().replace(/midfield$/, "midfielder");
-}
-
-/** "€23.9 million", or "€23.9m" when short. "" if there is no figure. */
+/** "£23.9 million", or "£23.9m" when short. "" if there is no figure. */
 export function fee(m: Move, short = false): string {
-  const millions = m.eur || m.gbp;
-  if (!millions) return "";
-  const amount = Number(millions.toFixed(1)); // drops a trailing .0
-  return `${m.eur ? "€" : "£"}${amount}${short ? "m" : " million"}`;
+  if (!m.gbp) return "";
+  const amount = Number(m.gbp.toFixed(m.gbp < 1 ? 2 : 1)); // drops a trailing .0
+  return `£${amount}${short ? "m" : " million"}`;
 }
 
-/** The fee in euros, only so that fees in pounds can be put in order with the rest. */
 export function feeSize(m: Move): number {
-  return m.eur ?? (m.gbp ?? 0) * 1.15;
+  return m.gbp ?? 0;
 }
 
 export function ageOn(born: string, day: string): number {
@@ -25,11 +18,11 @@ export function ageOn(born: string, day: string): number {
   return hadBirthday ? years : years - 1;
 }
 
-/** "Signed from Lazio for about €23.9 million" */
+/** "Signed from Lazio for about £23.9 million" */
 export function moveText(m: Move): string {
   const cost = fee(m) && ` for about ${fee(m)}`;
   switch (m.type) {
-    case "academy": return m.club ? `Joined the academy from ${m.club}` : "Moved up through City’s academy";
+    case "academy": return "Came through City’s academy";
     case "signed": return `Signed from ${m.club}${cost}`;
     case "borrowed": return `Arrived on loan from ${m.club}`;
     case "loan": return `Went on loan to ${m.club}`;
@@ -37,10 +30,9 @@ export function moveText(m: Move): string {
   }
 }
 
-/** "12 Jul 2016", or only the year when he moved up through the academy. */
+/** "12 Jul 2016", "2010" if only the year is known, or "Before" if nothing is. */
 export function moveDate(m: Move): string {
-  const throughAcademy = m.type === "academy" && !m.club;
-  return throughAcademy ? m.date.slice(0, 4) : formatDate(m.date);
+  return m.date.length > 4 ? formatDate(m.date) : m.date || "Before";
 }
 
 /** How he first came to City. */

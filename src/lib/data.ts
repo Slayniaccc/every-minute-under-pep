@@ -31,7 +31,7 @@ async function fetchJson(path: string): Promise<unknown> {
   return response.json();
 }
 
-/** Everything the pages need. cup-players.json and profiles.json may be missing. */
+/** Everything the pages need. The site still works if cup-players.json or profiles.json doesn't load. */
 export async function loadData(): Promise<Data> {
   const [file, league, cups, cupPlayers, profiles] = await Promise.all([
     loadFile<LeagueFile>("clubs/man-city.json"),

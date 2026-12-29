@@ -1,32 +1,25 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import { loadData } from "../src/lib/data";
-import { ageOn, arrival, departure, fee, feeSize, moveDate, movesIn, moveText, role, shortArrival } from "../src/lib/profiles";
+import { ageOn, arrival, departure, fee, feeSize, moveDate, movesIn, moveText, shortArrival } from "../src/lib/profiles";
 import type { Data, Move, Profile } from "../src/lib/types";
-import { hasLocalFiles, serveFiles } from "./files";
+import { serveFiles } from "./files";
 
-const signed: Move = { date: "2010-07-24", type: "signed", club: "Lazio", eur: 23.86 };
+const signed: Move = { date: "2010-07-24", type: "signed", club: "Lazio", gbp: 23.86 };
 const loan: Move = { date: "2012-01-05", type: "loan", club: "Roma" };
 const left: Move = { date: "2017-07-22", type: "left", club: "Roma", gbp: 5 };
-const academy: Move = { date: "2016-07-01", type: "academy", club: "" };
+const early: Move = { date: "2010", type: "signed", club: "Lazio" }; // before Pep, only the year is known
+const academy: Move = { date: "", type: "academy", club: "" };
 const player = (...moves: Move[]): Profile =>
-  ({ position: "Left-Back", born: "1985-11-10", place: "Belgrade", nation: "Serbia", height: 187, foot: "left", moves });
-
-test("role is in lower case, ready for a or an", () => {
-  const roleOf = (position: string) => role({ ...player(), position });
-  expect(roleOf("Attacking Midfield")).toBe("attacking midfielder");
-  expect(roleOf("Central Midfield")).toBe("central midfielder");
-  expect(roleOf("Left-Back")).toBe("left-back");
-  expect(roleOf("Goalkeeper")).toBe("goalkeeper");
-});
+  ({ position: "left-back", born: "1985-11-10", place: "Belgrade", nation: "Serbia", moves });
 
 test("fees", () => {
-  expect(fee(signed)).toBe("€23.9 million");
-  expect(fee(signed, true)).toBe("€23.9m");
+  expect(fee(signed)).toBe("£23.9 million");
+  expect(fee(signed, true)).toBe("£23.9m");
   expect(fee(left)).toBe("£5 million");
   expect(fee(left, true)).toBe("£5m");
   expect(fee(loan)).toBe("");
-  expect(fee({ ...signed, eur: 0 })).toBe("");
-  expect(feeSize({ ...left, gbp: 10 })).toBeGreaterThan(feeSize({ ...signed, eur: 11 }));
+  expect(fee({ ...left, gbp: 0.35 })).toBe("£0.35 million"); // not 0.3 or 0.4
+  expect(feeSize(signed)).toBeGreaterThan(feeSize(left));
   expect(feeSize(loan)).toBe(0);
 });
 
@@ -37,29 +30,29 @@ test("age changes on the birthday", () => {
 });
 
 test("moves in words", () => {
-  expect(moveText(signed)).toBe("Signed from Lazio for about €23.9 million");
-  expect(moveText({ ...signed, eur: undefined })).toBe("Signed from Lazio");
+  expect(moveText(signed)).toBe("Signed from Lazio for about £23.9 million");
+  expect(moveText({ ...signed, gbp: undefined })).toBe("Signed from Lazio");
   expect(moveText({ ...loan, type: "borrowed" })).toBe("Arrived on loan from Roma");
   expect(moveText(loan)).toBe("Went on loan to Roma");
   expect(moveText(left)).toBe("Left for Roma for about £5 million");
   expect(moveText({ ...left, club: "" })).toBe("Left City");
-  expect(moveText(academy)).toBe("Moved up through City’s academy");
-  expect(moveText({ ...academy, club: "Girona" })).toBe("Joined the academy from Girona");
+  expect(moveText(academy)).toBe("Came through City’s academy");
   expect(moveDate(signed)).toBe("24 Jul 2010");
-  expect(moveDate(academy)).toBe("2016");
-  expect(moveDate({ ...academy, club: "Girona" })).toBe("1 Jul 2016");
+  expect(moveDate(early)).toBe("2010");
+  expect(moveDate(academy)).toBe("Before");
 });
 
 test("arriving and leaving", () => {
   expect(arrival(player(signed, loan))).toBe(signed);
   expect(shortArrival(player(signed))).toBe("Lazio, 2010");
+  expect(shortArrival(player(early))).toBe("Lazio, 2010");
   expect(shortArrival(player(academy))).toBe("Academy");
   expect(departure(player(signed, loan))).toBeNull();
   expect(departure(player(signed, left))).toBe(left);
   expect(departure(player(signed, left, signed))).toBeNull(); // he came back
 });
 
-describe.skipIf(!hasLocalFiles)("the real profiles", () => {
+describe("the real profiles", () => {
   let d: Data;
   beforeAll(async () => {
     serveFiles();
@@ -71,6 +64,8 @@ describe.skipIf(!hasLocalFiles)("the real profiles", () => {
     for (const [id, p] of Object.entries(d.profiles)) {
       expect(arrival(p).date <= d.matches[d.players.get(id)!.first].date).toBe(true);
       expect(["academy", "signed", "borrowed"]).toContain(arrival(p).type);
+      const dates = p.moves.map(m => m.date);
+      expect(dates).toEqual(dates.toSorted());
     }
   });
 

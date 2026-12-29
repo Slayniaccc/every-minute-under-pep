@@ -197,9 +197,10 @@ function Footer() {
         Results from <a href="https://github.com/openfootball">openfootball</a>, with missing cup matches filled in from
         Wikipedia and match reports. Minutes, goals and assists from Vaastav Anand’s{" "}
         <a href="https://github.com/vaastav/Fantasy-Premier-League">Fantasy-Premier-League</a>, which collects them from the
-        Premier League’s fantasy game. Cup matches and goals by player, profiles and transfers from Transfermarkt by way of
-        Salim Tasan’s <a href="https://github.com/salimt/football-datasets">football-datasets</a>, and from Wikipedia from
-        2025/26 on. Fees are estimates. A few goals and assists may differ from the official record.
+        Premier League’s fantasy game. Players’ positions, countries, transfers, fees and cup totals from{" "}
+        <a href="https://en.wikipedia.org/wiki/2025%E2%80%9326_Manchester_City_F.C._season">Wikipedia’s Manchester City season
+        pages</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Most birth dates and places
+        from openfootball. A few goals and assists may differ from the official record.
       </p>
     </div>
   </footer>;

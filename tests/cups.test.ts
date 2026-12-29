@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, test } from "vitest";
-import { CUPS, cupNote, cupRuns, cupScorers, cupText, cupTotal, cupWon, everything } from "../src/lib/cups";
+import { CUPS, ONE_OFFS, cupNote, cupRuns, cupScorers, cupText, cupTotal, cupWon, everything } from "../src/lib/cups";
 import { loadData } from "../src/lib/data";
 import type { CupId, CupMatch, Data } from "../src/lib/types";
-import { hasLocalFiles, serveFiles } from "./files";
+import { serveFiles } from "./files";
 
 let d: Data;
 const seasons = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -63,16 +63,28 @@ describe("one match", () => {
   });
 });
 
-describe.skipIf(!hasLocalFiles)("players in the cups", () => {
+describe("players in the cups", () => {
   test("no one has more matches or goals than City did", () => {
     for (const id of Object.keys(d.cupPlayers.players)) {
       for (const n of seasons) {
         for (const { comp, matches } of cupRuns(d, n)) {
-          const total = cupTotal(d, id, n, comp);
+          const total = cupTotal(d, id, n, [comp]);
           expect(total.matches).toBeLessThanOrEqual(matches.length);
           expect(total.goals).toBeLessThanOrEqual(matches.reduce((sum, m) => sum + m.for, 0));
         }
       }
+    }
+  });
+
+  test("the one-off cups count together, even in seasons where the source doesn't split them", () => {
+    expect(Object.values(d.cupPlayers.players).some(p => p.cups[7]?.ot)).toBe(true);
+    for (const id of Object.keys(d.cupPlayers.players)) {
+      for (const n of seasons) {
+        const played = cupRuns(d, n).filter(r => ONE_OFFS.includes(r.comp)).flatMap(r => r.matches).length;
+        expect(cupTotal(d, id, n, ONE_OFFS).matches).toBeLessThanOrEqual(played);
+      }
+      const split = [cupTotal(d, id, undefined, ["cl", "fa", "lc"]), cupTotal(d, id, undefined, ONE_OFFS)];
+      expect(split[0].matches + split[1].matches).toBe(cupTotal(d, id).matches);
     }
   });
 

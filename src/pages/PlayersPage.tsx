@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { cupTotal } from "../lib/cups";
 import { number, plural, slugify } from "../lib/data";
-import { arrival, departure, fee, feeSize, movesIn, role, shortArrival } from "../lib/profiles";
+import { arrival, departure, fee, feeSize, movesIn, shortArrival } from "../lib/profiles";
 import { YARN } from "../lib/scarf";
 import type { Data, Move, Player, Profile } from "../lib/types";
 
@@ -36,9 +36,9 @@ const COMPARE: Record<Order, (a: Person, b: Person) => number> = {
   first: (a, b) => a.player.first - b.player.first || b.player.minutes - a.player.minutes,
 };
 
-/** Slugs have no accents, capitals or punctuation, so "right back" finds "Right-Back". */
+/** Slugs have no accents, capitals or punctuation, so "gundogan" finds "Gündoğan" and "right back" finds "right-back". */
 function searchText({ player, profile }: Person) {
-  const about = profile ? [profile.nation, role(profile), ...profile.moves.map(m => m.club)] : [];
+  const about = profile ? [profile.nation, profile.position, ...profile.moves.map(m => m.club)] : [];
   return slugify([player.name, ...about].join(" "));
 }
 
@@ -105,7 +105,7 @@ function Card({ person, season, signing }: { person: Person; season: string; sig
     <a href={`#player-${player.slug}`} style={{ borderColor: yarn.yarn }}>
       <strong>{player.name}</strong>
       <span className="sr">{yarn.name}, {season}</span>
-      {profile && <span>{sentenceCase(role(profile))}, {profile.nation}</span>}
+      {profile && <span>{sentenceCase(profile.position)}, {profile.nation}</span>}
       <span className="tally">
         <span><b>{matches}</b> {matches === 1 ? "match" : "matches"}</span>{" "}
         <span><b>{goals}</b> {goals === 1 ? "goal" : "goals"}</span>{" "}
@@ -149,9 +149,6 @@ function Fees({ data }: { data: Data }) {
       <p>Players from the scarf, up to summer 2026.</p>
       {list(sold, "to")}
     </section>
-    <p className="note">
-      Fees are estimates. Those in euros are from Transfermarkt. Those from 2026 are in pounds, from Wikipedia, and are
-      ordered at about €1.15 to the pound.
-    </p>
+    <p className="note">Fees are from Wikipedia, as reported at the time.</p>
   </div>;
 }

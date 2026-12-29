@@ -1,0 +1,311 @@
+# Appearances and goals by season, from the squad statistics on Wikipedia's "20xx-xx Manchester City F.C. season" pages (CC BY-SA 4.0).
+# Each cell is matches/goals. pl is only here to check the rows against the league data.
+# A few cells didn't add up to the row's own total on Wikipedia. Those were corrected from the total, or by comparing a second source.
+# ot = Community Shield, Super Cup and Club World Cup together, where Wikipedia doesn't split them.
+= 0 pl fa lc cl
+Claudio Bravo|22 4 0 4
+Sagna|17 3 0 5
+Kompany|10/3 2 2 0
+Zabaleta|19/1 4/1 1 7
+Fernando|14 4 2 6
+Sterling|33/7 5/1 1 8/2
+Gündogan|10/3 0 0 6/2
+Nolito|19/4 4 1 6/2
+Agüero|31/20 5/5 1 8/8
+Kolarov|28/1 2 1 8
+Caballero|16 2 2 6
+Navas|24 4 2 6
+De Bruyne|35/6 5 1 7/1
+Delph|7/1 5 0 1/1
+Sané|25/5 5/2 2 4/2
+David Silva|33/4 4/2 0 7/2
+Clichy|25/1 5 2/1 7
+Stones|26 4/1 1 9/1
+Fernandinho|31/2 3 0 9/1
+Otamendi|29/1 5 1 7
+Gabriel Jesus|10/7 1 0 0
+Yaya Touré|24/5 4/2 0 2
+Pablo Maffeo|0 0 1 2
+Tosin Adarabioyo|0 0 1 2
+Brahim Díaz|0 0 1 0
+Angeliño|0 0 1 1
+Iheanacho|20/4 3/1 2 4/2
+Aleix García|4 2 2/1 0
+Joe Hart|0 0 0 1
+Nasri|1 0 0 0
+= 1 pl fa lc cl
+Claudio Bravo|3 3 6 1
+Walker|32 3 6 7
+Danilo|23/3 3 6 6
+Kompany|17/1 1 1/1 2
+Stones|18 2 4 5/3
+Sterling|33/18 2/1 3 8/4
+Gündogan|30/4 3 6 9/2
+Agüero|25/21 3/2 4/3 7/4
+Laporte|9 1 0 3
+Eliaquim Mangala|9 0 4 2
+De Bruyne|37/8 3/1 4/2 8/1
+Delph|22/1 1 1 5
+Sané|32/10 3/1 5/3 9
+Bernardo Silva|35/6 3/1 6/1 9/1
+David Silva|29/9 2 2/1 7
+Mendy|7 0 0 1
+Tosin Adarabioyo|0 0 2 2
+Fernandinho|34/5 3 3 8
+Otamendi|34/4 2 2 8/1
+Ederson|36 0 0 9
+Gabriel Jesus|29/13 0 4 9/4
+Zinchenko|8 1 4 1
+Yaya Touré|10 0 4 3
+Nmecha|2 0 1 0
+Foden|5 0 2 3
+Brahim Díaz|5 1 1 3
+Tom Dele-Bashiru|0 0 1 0
+= 2 pl fa lc cs cl
+Claudio Bravo|0 0 0 1 0
+Walker|33/1 5 3/1 1 10
+Danilo|11/1 4 5 0 2
+Kompany|17/1 1 3 1 4
+Stones|24 5 3 1 6
+Sterling|34/17 4/3 3 0 10/5
+Gündogan|31/6 6 4 1 8
+Agüero|33/21 2/2 3/1 1/2 7/6
+Laporte|35/3 4 1 1 10/2
+De Bruyne|19/2 4/2 5/2 0 4
+Delph|11 1 2 0 6
+Sané|31/10 4/2 3 1 8/4
+Bernardo Silva|36/7 4/2 2 1 8/4
+David Silva|33/6 5/1 3 0 9/3
+Mendy|10 1 1 1 2
+Fernandinho|29/1 3 1 1 8
+Mahrez|27/7 5/2 5/2 1 6/1
+Otamendi|18 5/1 4 1 5
+Ederson|38 6 1 0 10
+Gabriel Jesus|29/7 6/5 5/5 1 6/4
+Philippe Sandler|0 1 1 0 0
+Zinchenko|14 4 6/1 0 5
+Foden|13/1 3/3 5/2 1 4/1
+Arijanet Muric|0 0 5 0 0
+Eric García|0 0 3 0 0
+Brahim Díaz|0 0 3/2 1 0
+Felix Nmecha|0 0 1 0 0
+Claudio Gomes|0 0 1 1 0
+Adrián Bernabé|0 0 1 0 0
+Ian Poveda|0 0 1 0 0
+= 3 pl fa lc cs cl
+Claudio Bravo|4 4 6 1 2
+Walker|29/1 2 4 1 6
+Stones|16 3 3 1 1
+Sterling|33/20 4/1 5/3 1/1 9/6
+Gündogan|31/2 4/1 5 1 9/2
+Gabriel Jesus|34/14 4/2 6/1 1 8/6
+Agüero|24/16 2/2 3/3 0 3/2
+Zinchenko|19 1/1 2 1 2
+Angeliño|6 2 3 0 1
+Laporte|15/1 2 0 0 3
+Rodri|35/3 4 4/1 1 8
+De Bruyne|35/13 2/1 3 1 7/2
+Sané|1 0 0 1 0
+Bernardo Silva|34/6 4/1 6/1 1 7
+David Silva|27/6 4 3 1 4
+Mendy|19 3 2 0 6
+Fernandinho|30 1 2 0 8
+Mahrez|33/11 5 5/1 0 7/1
+Cancelo|17 4 4/1 0 8
+Otamendi|24/2 3 3/1 1 8
+Ederson|35 1 0 0 8
+Foden|23/5 4/1 5 1 5/2
+Eric García|13 2 3 0 2
+Doyle|1 1 1 0 0
+Taylor Harwood-Bellis|0 1/1 2 0 1
+Adrián Bernabé|0 0 3 0 0
+= 4 pl fa lc cl
+Walker|24/1 3/1 4 11
+Rúben Dias|32/1 4 3 11
+Stones|22/4 1 1/1 11
+Aké|10/1 0 1 2
+Sterling|31/10 3/1 4/2 11/1
+Gündogan|28/13 4/1 2 12/3
+Gabriel Jesus|29/9 5/2 1/1 7/2
+Agüero|12/4 0 1 7/2
+Zinchenko|20 1 2 9
+Steffen|1 5 5 1
+Laporte|16 4 3/2 4
+Rodri|34/2 4 5 10
+De Bruyne|25/6 3/1 4 8/3
+Bernardo Silva|26/2 3/2 3 13/1
+Ferran Torres|24/7 3/1 3/1 6/4
+Mendy|13/2 4 2 1
+Fernandinho|21 4 4/1 7
+Mahrez|27/9 4 5/1 12/4
+Cancelo|28/2 3 3 9/1
+Ederson|36 0 0 12
+Carson|1 0 0 0
+Foden|28/9 5/2 4/2 13/3
+Delap|1 1 1/1 0
+Eric García|6 2 1 3
+Felix Nmecha|0 1 0 1
+Doyle|0 2 1 1
+Taylor Harwood-Bellis|0 2 2 0
+Palmer|0 0 1 1
+Claudio Gomes|0 1 0 0
+Adrián Bernabé|0 0 1 0
+= 5 pl fa lc cs cl
+Walker|20 3 1 0 7/1
+Rúben Dias|29/2 2 0 1 7
+Stones|14/1 4/1 1 0 8
+Aké|14/2 5 1 1 6/1
+Sterling|30/13 3/1 2 0 12/3
+Gündogan|27/8 4/2 1 1 10
+Gabriel Jesus|28/8 4/1 1 0 8/4
+Grealish|26/3 4/2 1 1 7/1
+Zinchenko|15 4 1 0 8
+Steffen|1 4 2 1 1
+Laporte|33/4 2 0 0 9
+Rodri|33/7 2 0 1 10
+De Bruyne|30/15 3/1 2/1 0 10/2
+Bernardo Silva|35/8 3/2 0 1 11/3
+Mendy|1 0 0 1 0
+Fernandinho|19/2 4 1 1 8
+Mahrez|28/11 4/4 2/2 1 12/7
+Cancelo|36/1 5 1 1 9/2
+Ederson|37 1 0 0 11
+Carson|0 0 0 0 1
+Kayky|1 1 0 0 0
+Foden|28/9 4/1 2/1 0 11/3
+Delap|1 1 0 0 1
+Samuel Edozie|0 0 0 1 0
+Egan-Riley|1 0 1 0 1
+Luke Mbete|0 1 1 0 1
+Palmer|4 1/1 2/1 1 3/1
+McAtee|2 2 1 0 1
+Romeo Lavia|0 1 1 0 0
+Finley Burns|0 0 1 0 0
+Ben Knight|0 0 0 1 0
+Josh Wilson-Esbrand|0 0 1 0 0
+Ferran Torres|4/2 0 1/1 1 1
+= 6 pl fa lc cs cl
+Walker|27 5 1 1 5
+Rúben Dias|26 3 1 1 12/1
+Phillips|12 4 2 0 3
+Stones|23/2 2 1 0 8/1
+Aké|27/1 3/1 3/1 1 8
+Cancelo|17/2 1 1 1 6
+Gündogan|31/8 3/2 3 1 13/1
+Haaland|35/36 4/3 2/1 1 11/12
+Grealish|28/5 5 3 1 13
+Laporte|12 5 3 0 4
+Rodri|36/2 4 3 1 12/2
+De Bruyne|32/7 4/1 2 1 10/2
+Ortega|3 6 3 0 2
+Julián Álvarez|30/9 5/3 2/1 1/1 10/3
+Bernardo Silva|34/4 5 2 1 13/3
+Sergio Gómez|12 4 2 0 5
+Akanji|29 6 2 0 11/1
+Mahrez|30/5 5/5 2/2 1 9/3
+Ederson|35 1 0 1 11
+Perrone|1 1 0 0 0
+Foden|32/11 5/3 2 1 8/1
+Charles|1 0 0 0 0
+Palmer|14 4/1 3 0 4
+Rico Lewis|14 5 2 0 2/1
+Josh Wilson-Esbrand|0 0 0 0 2
+= 7 pl fa lc cl ot
+Walker|32 5 0 6 4
+Rúben Dias|30 4 0 8 2
+Stones|16/1 3 0 6 3
+Aké|29/2 4/1 1 7 3
+Kovačić|30/1 5/1 1 6 4/1
+Haaland|31/27 3/5 0 9/6 2
+Grealish|20/3 3 1 8 4
+Doku|29/3 6/2 1 7/1 0
+Rodri|34/8 4 0 8/1 4
+De Bruyne|18/4 5 0 2/2 1
+Ortega|9 6 1 3 1
+Julián Álvarez|35/11 6/1 1 7/5 4/2
+Bernardo Silva|33/6 5/3 0 8/2 3/1
+Sergio Gómez|6 2 1 5 1
+Gvardiol|28/4 4 1 6/1 3
+Akanji|30/2 5 1 7/2 4
+Matheus Nunes|17 3 1 7 2
+Ederson|33 0 0 7 3
+Foden|36/19 5/2 1 8/5 4/1
+Bobb|14/1 5 1 4/1 2
+Jacob Wright|0 1 0 1 0
+Mahamadou Susoho|0 0 0 1 0
+Rico Lewis|16/2 2 1 7 1
+Micah Hamilton|0 1 0 2/1 0
+Phillips|4 0 1 3/1 1
+McAtee|1 0 0 0 0
+Laporte|1 0 0 0 0
+Palmer|1 0 0 0 2/2
+= 8 pl fa lc cl ot
+Rúben Dias|27 5 1 7 4
+Reijnders|0 0 0 0 3
+Stones|11/2 1 2 6/1 0
+Aké|10 2 1 4 3
+Marmoush|16/7 4/1 0 2 3
+Kovačić|31/6 3 1 6/1 1
+Haaland|31/22 3/1 0 9/8 5/3
+Grealish|20/1 5/1 1 6/1 0
+Doku|29/3 3/2 1/1 4 4/2
+Nico González|11/1 4 0 1/1 1
+Rodri|3 0 0 1 4
+De Bruyne|28/4 4/2 0 7 1
+Ortega|13 4 2 2 1
+Gündogan|33/1 6 1 10/2 3/2
+Bernardo Silva|33/4 5 1 9 4/2
+Aït-Nouri|0 0 0 0 3
+Vitor Reis|1 2 0 0 1
+Gvardiol|37/5 3/1 2 10 3
+Akanji|26 2 0 8 4
+Savinho|29/1 4 2 9/1 4/1
+Matheus Nunes|26/1 3 2/2 7/1 5
+Cherki|0 0 0 0 4/1
+Echeverri|1 1 0 0 1/1
+Ederson|26 2 0 8 4
+Khusanov|6 2/1 0 1 1
+Foden|28/7 6 2 9/3 4/3
+Bobb|3 0 0 0 3/1
+Jacob Wright|0 0 2 0 0
+Kaden Braithwaite|0 0 1 0 0
+Simpson-Pusey|2 1 1 2 0
+Mubama|1 1/1 0 0 0
+O’Reilly|9/2 5/3 2 1 3
+Rico Lewis|28/1 3/1 2 9 2
+McAtee|15/3 4/3 2 5/1 1
+Walker|15 0 1 2 0
+= 9 fa lc cl
+Trafford|6 6 1
+Rúben Dias|0 0 7
+Reijnders|5/1 4/1 10
+Stones|3 2 4
+Aké|3 6 5
+Marmoush|5/2 2/3 8
+Kovačić|2 0 1
+Haaland|4/3 3 10/8
+Cherki|6 5/3 8/3
+Doku|5/1 3/1 9/1
+Nico González|4/1 4 8
+Guéhi|3/1 0 2
+Rodri|4/1 3 5
+Bernardo Silva|4 3 8/1
+Aït-Nouri|2 3 6
+Gvardiol|0 2 5
+Donnarumma|0 0 9
+Savinho|3/1 2/2 7
+Matheus Nunes|4 5 6
+O’Reilly|6/1 5/2 8/1
+Semenyo|5/3 3/1 2
+Phillips|0 1 0
+Khusanov|5 5 6
+Foden|4 6/1 7/2
+Bobb|0 3 3
+Ryan McAidoo|2/1 0 0
+Charlie Gray|0 1 0
+Mukasa|1 3 0
+Alleyne|2/1 2 1
+Jaden Heskey|0 1 0
+Rico Lewis|2/2 5 4
+Stephen Mfuni|1 0 0
+Reigan Heskey|0 1 0

@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useRef, type ReactNode } from "react";
-import { CUPS, cupTotal } from "../lib/cups";
+import { CUPS, ONE_OFFS, cupTotal } from "../lib/cups";
 import { formatDate, number, outcome, percent, plural, seasonLink, together } from "../lib/data";
 import { useRedraw } from "../lib/hooks";
-import { ageOn, moveDate, moveText, role } from "../lib/profiles";
+import { ageOn, moveDate, moveText } from "../lib/profiles";
 import { YARN, drawStrip, mix } from "../lib/scarf";
-import type { Appearance, CupId, Data, Match, Move, Player, Profile, Total } from "../lib/types";
+import type { Appearance, Data, Match, Move, Player, Profile, Total } from "../lib/types";
 
 const POSITION = { GK: "goalkeeper", DEF: "defender", MID: "midfielder", FWD: "forward" };
 const SEASON_MINUTES = 38 * 90;
@@ -67,22 +67,12 @@ function wins(games: Game[]) {
 }
 
 function whoHeIs(p: Profile, games: Game[]) {
-  const job = role(p);
   const the = /^(Netherlands|United)/.test(p.nation) ? "the " : "";
+  const job = `He’s ${/^[aeiou]/.test(p.position) ? "an" : "a"} ${p.position} from ${the}${p.nation}`;
+  if (!p.born) return `${job}.`;
   const [first, last] = [games[0], games.at(-1)!].map(g => ageOn(p.born, g.match.date));
-  return [
-    `He’s ${/^[aeiou]/.test(job) ? "an" : "a"} ${job} from ${the}${p.nation}, born in ${p.place} on ${formatDate(p.born)}.`,
-    build(p),
-    `He was ${first} in his first league match for Pep${last === first ? "" : ` and ${last} in his last`}.`,
-  ].filter(Boolean).join(" ");
-}
-
-/** His foot and height, when they're known. */
-function build({ foot, height }: Profile) {
-  const tall = height > 0 && `${(height / 100).toFixed(2)} m tall`;
-  if (foot === "both") return `He uses both feet${tall ? ` and is ${tall}` : ""}.`;
-  const parts = [foot && `${foot}-footed`, tall].filter(Boolean);
-  return parts.length ? `He’s ${parts.join(" and ")}.` : "";
+  return `${job}, born ${p.place && `in ${p.place} `}on ${formatDate(p.born)}. He was ${first} in his first league match for Pep${
+    last === first ? "" : ` and ${last} in his last`}.`;
 }
 
 function Figures({ data, player, games, hasCups }: GamesProps & { hasCups: boolean }) {
@@ -125,8 +115,8 @@ function Transfers({ moves }: { moves: Move[] }) {
       </li>)}
     </ol>
     {moves.some(m => m.type !== "academy") && <p className="note">
-      Fees are estimates, from Transfermarkt or, for 2026, Wikipedia. If there’s no figure, he moved for free or the fee
-      isn’t known.
+      Fees are from Wikipedia, as reported at the time. If there’s no figure, he moved for free, the fee isn’t known, or he
+      joined before Pep.
     </p>}
   </section>;
 }
@@ -190,9 +180,11 @@ function LeagueSeasons({ data, player, games }: GamesProps) {
 }
 
 function Competitions({ data, player }: PlayerProps) {
-  const cups = (Object.keys(CUPS) as CupId[])
-    .map(comp => ({ name: CUPS[comp], ...cupTotal(data, player.id, undefined, comp) }))
-    .filter(c => c.matches);
+  const others = { name: "Other cups", ...cupTotal(data, player.id, undefined, ONE_OFFS) };
+  const cups = [
+    ...(["cl", "fa", "lc"] as const).map(comp => ({ name: CUPS[comp], ...cupTotal(data, player.id, undefined, [comp]) })),
+    others,
+  ].filter(c => c.matches);
   const rows: (Total & { name: string })[] = [{ name: "League", matches: player.matches, goals: player.goals }, ...cups];
   const sum = (of: keyof Total) => rows.reduce((total, r) => total + r[of], 0);
   const matches = sum("matches"), most = Math.max(...rows.map(r => r.matches));
@@ -213,6 +205,7 @@ function Competitions({ data, player }: PlayerProps) {
       </tr>)}</tbody>
       <tfoot><tr><th scope="row">All</th><td /><td>{matches}</td><td>{sum("goals")}</td></tr></tfoot>
     </table>
+    {others.matches > 0 && <p className="note">Other cups are the Community Shield, Super Cup and Club World Cup.</p>}
   </section>;
 }
 
