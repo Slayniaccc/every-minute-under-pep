@@ -3,7 +3,7 @@ import type { CupMatch, CupPlayers, Data, LeagueSeason, Match, Player, Position,
 /** 11 players for 90 minutes. */
 export const FULL_MATCH = 990;
 
-const POSITIONS: Position[] = ["GK", "DEF", "MID", "FWD"];
+export const POSITIONS: Position[] = ["GK", "DEF", "MID", "FWD"];
 
 /** public/clubs/man-city.json. Appearances aren't in scarf order yet. */
 interface LeagueFile {

@@ -50,7 +50,7 @@ export function HowToRead({ data, goTo }: { data: Data; goTo: (match: number) =>
     <h2>How to read a row</h2>
     <p>This is City {match.for}–{match.against} {match.opponent} on {formatDate(match.date)}, drawn large. Tap a block to see who it is.</p>
     <div className="big-row" role="group" aria-label="Players in this match">
-      {stretches(match).map((s, k) => {
+      {stretches(data, match).map((s, k) => {
         const a = match.played[k], p = data.players.get(s.player)!;
         return <button key={s.player} aria-pressed={a === chosen} aria-label={`${p.name}, ${plural(a.minutes, "minute")}`}
           onClick={() => setChosen(a)} style={{ width: `${s.width * 100}%`, backgroundColor: YARN[p.firstSeason].yarn }} />;
@@ -103,7 +103,9 @@ export function GuideDialog({ data, highlight, show, goTo, close }:
         season under Pep. As the scarf runs from dark claret to sky blue, you’re watching the old team leave and a new one come in.
       </p>
       <ColourKey data={data} highlight={highlight} show={h => leave(() => show(h))} />
-      <p className="note">Tap a colour to light it up on the scarf.</p>
+      <p className="note">
+        Tap a colour to light it up on the scarf. In the match panel you can also colour the yarn by position, or by who scored.
+      </p>
       <HowToRead data={data} goTo={match => leave(() => goTo(match))} />
       <p className="note">Tap the dark band after a season for its full story.</p>
     </div>

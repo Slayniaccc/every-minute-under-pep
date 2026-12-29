@@ -8,11 +8,13 @@ import { GuideDialog } from "./Guide";
 import { useRedraw } from "../lib/hooks";
 import { momentsAt } from "../lib/moments";
 import { arrival, departure, moveText } from "../lib/profiles";
-import { GUTTER, PAIR, ROW, YARN, bandAt, drawScarf, matchAt, rowTop, scarfHeight, stretches, yarnOf } from "../lib/scarf";
+import {
+  GUTTER, KEYS, PAIR, ROW, YARN, bandAt, drawScarf, hasEdge, matchAt, rowTop, scarfHeight, stretches, yarnOf,
+} from "../lib/scarf";
 import { ShareDialog } from "../story/share";
 import { buildStory } from "../story/story";
 import { Icon, StoryPanel } from "../story/StoryPanel";
-import type { Data, Highlight, Match, Picked, Player, Profile } from "../lib/types";
+import type { Data, Highlight, Look, Match, Picked, Player, Profile } from "../lib/types";
 import { useStory } from "../story/useStory";
 
 type Show = (h: Highlight) => void;
@@ -44,6 +46,7 @@ function firstMatch(d: Data, h: Picked): number {
 export function ScarfPage({ data, players, start }: { data: Data; players: string; start: number | null }) {
   const [index, setIndex] = useState(0);
   const [highlight, setHighlight] = useState<Highlight>(() => fromSlug(data, players));
+  const [look, setLook] = useState<Look>("arrival");
   const [sharing, setSharing] = useState(false);
   const [guide, setGuide] = useState(false);
   const track = useRef<HTMLDivElement>(null);
@@ -101,6 +104,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   };
   /** A colour chosen in the guide, from the first match it is in. */
   const showColour: Show = h => {
+    setLook("arrival");
     if (h?.kind === "season") visit(data.matches.findIndex(m => m.season === h.n));
     show(h); // last, because leaving a story clears what is lit
   };
@@ -149,7 +153,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
         <span>{data.seasons[0].name}</span>{YARN.map(y => <i key={y.name} style={{ background: y.yarn }} />)}<span>{data.seasons.at(-1)!.name}</span>
       </div>
       <div className="actions">
-        <button className="main" onClick={story.start}><Icon name="play" />Play the story</button>
+        <button className="main" onClick={() => { setLook("arrival"); story.start(); }}><Icon name="play" />Play the story</button>
         <button onClick={() => setGuide(true)}>How to read this</button>
       </div>
     </section>
@@ -157,9 +161,9 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
     <section className="stage" aria-label="The scarf">
       <div className="cloth">
         <div className="track" ref={track} style={{ height: scarfHeight(data) }}>
-          <Scarf data={data} highlight={highlight} onTap={(match, player) => { goTo(match); if (player) follow(player); }} />
+          <Scarf data={data} highlight={highlight} look={look} onTap={(match, player) => { goTo(match); if (player) follow(player); }} />
           <div className="needle" ref={needle}>
-            <Needle data={data} match={data.matches[index]} highlight={highlight} pick={pick} />
+            <Needle data={data} match={data.matches[index]} highlight={highlight} look={look} pick={pick} />
           </div>
         </div>
         <div className="fringe" aria-hidden="true" />
@@ -168,7 +172,8 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
         <Now data={data} index={index} />
         {telling
           ? <StoryPanel stops={stops} story={story} end={endStory} />
-          : <Controls data={data} index={index} highlight={highlight} goTo={goTo} pick={pick} show={show} share={() => setSharing(true)} />}
+          : <Controls data={data} index={index} highlight={highlight} look={look} goTo={goTo} pick={pick} show={show} setLook={setLook}
+              share={() => setSharing(true)} openGuide={() => setGuide(true)} />}
       </aside>
     </section>
 
@@ -179,11 +184,11 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   </main>;
 }
 
-interface ScarfProps { data: Data; highlight: Highlight; onTap: (match: number, player?: string) => void }
-function Scarf({ data, highlight, onTap }: ScarfProps) {
+interface ScarfProps { data: Data; highlight: Highlight; look: Look; onTap: (match: number, player?: string) => void }
+function Scarf({ data, highlight, look, onTap }: ScarfProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  useRedraw(box, useCallback(width => drawScarf(canvas.current!, data, width, highlight), [data, highlight]));
+  useRedraw(box, useCallback(width => drawScarf(canvas.current!, data, width, highlight, look), [data, highlight, look]));
 
   const tap = (e: React.MouseEvent) => {
     const edge = canvas.current!.getBoundingClientRect();
@@ -195,7 +200,7 @@ function Scarf({ data, highlight, onTap }: ScarfProps) {
       return;
     }
     const match = matchAt(data, y);
-    onTap(match, stretches(data.matches[match]).find(s => x >= s.x && x < s.x + s.width)?.player);
+    onTap(match, stretches(data, data.matches[match], look).find(s => x >= s.x && x < s.x + s.width)?.player);
   };
   return <div ref={box}>
     <canvas ref={canvas} role="img" onClick={tap} style={{ height: scarfHeight(data) }}
@@ -204,12 +209,13 @@ function Scarf({ data, highlight, onTap }: ScarfProps) {
 }
 
 /** The current match, drawn larger, as the stitches on the needle. The panel's list does the same for keyboards. */
-function Needle({ data, match, highlight, pick }: { data: Data; match: Match; highlight: Highlight; pick: (id: string) => void }) {
+function Needle({ data, match, highlight, look, pick }:
+  { data: Data; match: Match; highlight: Highlight; look: Look; pick: (id: string) => void }) {
   return <div className="live" aria-hidden="true">
     <div className="loops">
-      {stretches(match).map(s => {
-        const yarn = yarnOf(data, highlight, s.player);
-        return <span key={s.player} className={highlight && yarn ? "lit" : undefined} onClick={() => pick(s.player)}
+      {stretches(data, match, look).map(s => {
+        const yarn = yarnOf(data, highlight, look, s);
+        return <span key={s.player} className={yarn && hasEdge(highlight, look) ? "lit" : undefined} onClick={() => pick(s.player)}
           style={{ left: `${s.x * 100}%`, width: `${s.width * 100}%`, backgroundColor: yarn?.yarn ?? "var(--dim)" }} />;
       })}
     </div>
@@ -226,11 +232,11 @@ function Now({ data, index }: { data: Data; index: number }) {
 }
 
 interface ControlsProps {
-  data: Data; index: number; highlight: Highlight;
-  goTo: GoTo; pick: (id: string) => void; show: Show; share: () => void;
+  data: Data; index: number; highlight: Highlight; look: Look;
+  goTo: GoTo; pick: (id: string) => void; show: Show; setLook: (look: Look) => void; share: () => void; openGuide: () => void;
 }
 /** Everything in the match panel under the score, unless the story is open. */
-function Controls({ data, index, highlight, goTo, pick, show, share }: ControlsProps) {
+function Controls({ data, index, highlight, look, goTo, pick, show, setLook, share, openGuide }: ControlsProps) {
   const last = data.matches.length - 1;
   const picked = highlight?.kind === "player" ? highlight : null;
   const scroller = useRef<HTMLDivElement>(null);
@@ -256,10 +262,18 @@ function Controls({ data, index, highlight, goTo, pick, show, share }: ControlsP
     </div>
     <Menus data={data} season={data.matches[index].season} picked={picked} goTo={goTo} show={show} />
     <div className="scroller" ref={scroller} tabIndex={0} role="region" aria-label="Who played">
+      <div className="choose">
+        <select id="look" aria-label="Colour the yarn by" value={look} onChange={e => setLook(e.target.value as Look)}>
+          <option value="arrival">Colour: arrival</option>
+          <option value="position">Colour: position</option>
+          <option value="goals">Colour: goals</option>
+        </select>
+      </div>
+      <Legend look={look} openGuide={openGuide} />
       {picked && <Card data={data} picked={picked} goTo={goTo} share={share} clear={clear} />}
       {highlight?.kind === "season" && <NewPlayers data={data} season={highlight.n} clear={clear} />}
       <Moments data={data} index={index} />
-      <WhoPlayed data={data} match={data.matches[index]} picked={picked} pick={pick} />
+      <WhoPlayed data={data} match={data.matches[index]} look={look} picked={picked} pick={pick} />
     </div>
   </>;
 }
@@ -290,7 +304,18 @@ function Menus({ data, season, picked, goTo, show }: { data: Data; season: numbe
   </div>;
 }
 
-function WhoPlayed({ data, match, picked, pick }: { data: Data; match: Match; picked: Picked | null; pick: (id: string) => void }) {
+/** What the colours on the scarf stand for now. */
+function Legend({ look, openGuide }: { look: Look; openGuide: () => void }) {
+  return <p className="legend">
+    {look === "arrival"
+      ? <>{YARN.map(y => <i key={y.name} style={{ background: y.yarn }} />)} 2016 to 2026</>
+      : KEYS[look].map(([label, n]) => <span key={label}><i style={{ background: YARN[n].yarn }} />{label}</span>)}
+    <button className="plain" onClick={openGuide}>How to read this</button>
+  </p>;
+}
+
+function WhoPlayed({ data, match, look, picked, pick }:
+  { data: Data; match: Match; look: Look; picked: Picked | null; pick: (id: string) => void }) {
   const byMinutes = [...match.played].sort((a, b) => b.minutes - a.minutes);
   const uncredited = match.for - match.played.reduce((total, a) => total + a.goals, 0);
 
@@ -301,7 +326,7 @@ function WhoPlayed({ data, match, picked, pick }: { data: Data; match: Match; pi
         const did = [a.goals && plural(a.goals, "goal"), a.assists && plural(a.assists, "assist")].filter(Boolean).join(", ");
         return <li key={a.player}>
           <button onClick={() => pick(a.player)} aria-pressed={a.player === picked?.id || a.player === picked?.other}>
-            <i style={{ background: YARN[player.firstSeason].yarn }} />
+            <i style={{ background: yarnOf(data, null, look, a)?.yarn ?? "var(--dim)" }} />
             <span>{player.name}{a.red > 0 && <em>sent off</em>}{did && <small>{did}</small>}</span>
             <b>{a.minutes}<span className="sr"> minutes</span><span aria-hidden="true">′</span></b>
           </button>

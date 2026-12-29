@@ -1,6 +1,6 @@
-import { FULL_MATCH, lastOfSeason, place } from "./data";
+import { FULL_MATCH, POSITIONS, lastOfSeason, place } from "./data";
 import { trophyRows } from "./moments";
-import type { Data, Highlight, Match, Season, Stretch, Yarn } from "./types";
+import type { Data, Highlight, Look, Match, Season, Stretch, Yarn } from "./types";
 
 export const ROW = 9;     // height of a match
 export const BAND = 38;   // height of the band after each season
@@ -21,6 +21,11 @@ export const YARN: Yarn[] = [
 ];
 /** The two yarns for comparing players, as indexes into YARN. */
 export const PAIR = [1, 8];
+/** What the other two looks colour, with indexes into YARN. Positions are in the order of POSITIONS. */
+export const KEYS: Record<Exclude<Look, "arrival">, [label: string, yarn: number][]> = {
+  position: [["Keeper", 0], ["Defence", 3], ["Midfield", 7], ["Attack", 9]],
+  goals: [["One goal", 4], ["Two", 1], ["Three or more", 9]],
+};
 
 type Triple = [number, number, number];
 /** Mixing happens in the OKLab colour space, where equal steps look equal. These turn light into it and back. */
@@ -73,24 +78,35 @@ export function bandAt(d: Data, y: number): number {
   const i = matchAbove(d, y), top = rowTop(d, i) + ROW;
   return y >= top && y < top + BAND ? d.matches[i].season : -1;
 }
-export function stretches(m: Match): Stretch[] {
+/** The yarn in a row. By position it runs from goalkeeper to attack, otherwise in scarf order. */
+export function stretches(d: Data, m: Match, look: Look = "arrival"): Stretch[] {
+  const position = (id: string) => POSITIONS.indexOf(d.players.get(id)!.position);
+  const played = look === "position" ? m.played.toSorted((a, b) => position(a.player) - position(b.player)) : m.played;
   const minutes = m.played.reduce((sum, a) => sum + a.minutes, 0);
   const full = Math.max(FULL_MATCH, minutes); // the data sometimes counts a few minutes too many
   let x = 0;
-  return m.played.map(a => {
-    const width = a.minutes / full, stretch = { player: a.player, x, width };
+  return played.map(a => {
+    const width = a.minutes / full, stretch = { player: a.player, x, width, goals: a.goals };
     x += width;
     return stretch;
   });
 }
-/** A player's yarn, or null when someone else is lit. */
-export function yarnOf(d: Data, h: Highlight, id: string): Yarn | null {
-  const { firstSeason } = d.players.get(id)!, own = YARN[firstSeason];
-  if (!h) return own;
-  if (h.kind === "season") return firstSeason === h.n ? own : null;
-  if (!h.other) return id === h.id ? own : null;
-  // Two compared players get set colours, in case both arrived in the same season.
-  return id === h.id ? YARN[PAIR[0]] : id === h.other ? YARN[PAIR[1]] : null;
+/** The colour of a player's yarn in one match, or null when it's faded. */
+export function yarnOf(d: Data, h: Highlight, look: Look, { player, goals }: Pick<Stretch, "player" | "goals">): Yarn | null {
+  const { firstSeason, position } = d.players.get(player)!;
+  if (h?.kind === "season" && firstSeason !== h.n) return null;
+  if (h?.kind === "player") {
+    // Two compared players get set colours, in case both arrived in the same season.
+    if (h.other) return player === h.id ? YARN[PAIR[0]] : player === h.other ? YARN[PAIR[1]] : null;
+    if (player !== h.id) return null;
+  }
+  if (look === "position") return YARN[KEYS.position[POSITIONS.indexOf(position)][1]];
+  if (look === "goals") return goals ? YARN[KEYS.goals[Math.min(goals, 3) - 1][1]] : null;
+  return YARN[firstSeason];
+}
+/** Yarn lit on its own gets a dark edge, so the pale colours still show on a white page. */
+export function hasEdge(h: Highlight, look: Look): boolean {
+  return h !== null || look === "goals";
 }
 
 /** One V-shaped stitch as see-through shading, to repeat over the flat colours. */
@@ -129,8 +145,8 @@ interface Pen {
   faded: string;
 }
 
-function drawRow({ ctx, cloth, ink, ground, faded }: Pen, d: Data, m: Match, y: number, h: Highlight, texture: CanvasPattern) {
-  const row = stretches(m).map(s => ({ x: s.x * cloth, width: s.width * cloth, yarn: yarnOf(d, h, s.player) }));
+function drawRow({ ctx, cloth, ink, ground, faded }: Pen, d: Data, m: Match, y: number, h: Highlight, look: Look, texture: CanvasPattern) {
+  const row = stretches(d, m, look).map(s => ({ x: s.x * cloth, width: s.width * cloth, yarn: yarnOf(d, h, look, s) }));
   for (const { x, width, yarn } of row) {
     ctx.fillStyle = yarn?.yarn ?? faded;
     ctx.fillRect(x, y, width, ROW);
@@ -138,8 +154,8 @@ function drawRow({ ctx, cloth, ink, ground, faded }: Pen, d: Data, m: Match, y: 
     ctx.fillRect(x, y, width, ROW);
   }
   row.forEach(({ x, width, yarn }, i) => {
-    if (h && yarn) {
-      ctx.fillStyle = ink; // a dark edge, so pale yarn still shows on a white page
+    if (yarn && hasEdge(h, look)) {
+      ctx.fillStyle = ink;
       ctx.fillRect(x, y, 1, ROW);
       ctx.fillRect(x + width - 1, y, 1, ROW);
     } else if (i > 0) {
@@ -187,7 +203,7 @@ function drawBand({ ctx, cloth, ink, ground }: Pen, season: Season, yarn: string
 }
 
 /** Draws the scarf. Reads the canvas's CSS color, background-color and outline-color (ink, ground, faded yarn). */
-export function drawScarf(canvas: HTMLCanvasElement, d: Data, width: number, h: Highlight): void {
+export function drawScarf(canvas: HTMLCanvasElement, d: Data, width: number, h: Highlight, look: Look): void {
   const ratio = pixelRatio(), css = getComputedStyle(canvas), ctx = canvas.getContext("2d")!;
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(scarfHeight(d) * ratio);
@@ -195,7 +211,7 @@ export function drawScarf(canvas: HTMLCanvasElement, d: Data, width: number, h: 
   const pen: Pen = { ctx, cloth: width - GUTTER, ink: css.color, ground: css.backgroundColor, faded: css.outlineColor };
   const texture = knitTexture(ctx, ratio);
 
-  d.matches.forEach((m, i) => drawRow(pen, d, m, rowTop(d, i), h, texture));
+  d.matches.forEach((m, i) => drawRow(pen, d, m, rowTop(d, i), h, look, texture));
   for (const [i, count] of trophyRows(d)) {
     for (let n = 0; n < count; n++) drawTrophy(pen, pen.cloth + 19, rowTop(d, i) + ROW / 2 - n * 9);
   }
@@ -211,8 +227,8 @@ export function drawStrip(ctx: CanvasRenderingContext2D, d: Data, h: Highlight,
   box: { x: number; y: number; width: number; row: number }, ink: string): void {
   d.matches.forEach((m, i) => {
     const y = box.y + i * box.row;
-    for (const s of stretches(m)) {
-      const x = box.x + s.x * box.width, width = s.width * box.width, lit = yarnOf(d, h, s.player);
+    for (const s of stretches(d, m)) {
+      const x = box.x + s.x * box.width, width = s.width * box.width, lit = yarnOf(d, h, "arrival", s);
       ctx.fillStyle = lit?.yarn ?? FAINT[d.players.get(s.player)!.firstSeason];
       ctx.fillRect(x, y, width, box.row);
       if (lit && isPale(lit)) {

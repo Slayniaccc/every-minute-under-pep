@@ -84,8 +84,10 @@ export interface Yarn { name: string; yarn: string; text: string }
 /** What is lit on the scarf: one player, two players, a season's new players, or everyone. */
 export type Highlight = { kind: "player"; id: string; other?: string } | { kind: "season"; n: number } | null;
 export type Picked = Extract<Highlight, { kind: "player" }>;
-/** Where a player's yarn sits in a row, as fractions of its width. */
-export interface Stretch { player: string; x: number; width: number }
+/** What the yarn's colour stands for. */
+export type Look = "arrival" | "position" | "goals";
+/** Where a player's yarn sits in a row, as fractions of its width, and his goals in the match. */
+export interface Stretch { player: string; x: number; width: number; goals: number }
 
 export interface Moment { text: string; trophy?: boolean }
 /** What happened in a league match, and the cup matches before it (only at the start of a season) and after it. */

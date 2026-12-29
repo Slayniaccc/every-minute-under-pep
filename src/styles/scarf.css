@@ -124,6 +124,17 @@
   overflow-y: auto; overscroll-behavior: contain;
 }
 .scroller:focus-visible { outline-offset: -3px }
+.scroller .choose { margin-bottom: 8px }
+
+/* What the colours stand for */
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; max-width: none; font-size: .9rem; color: var(--soft) }
+.legend > i { width: 12px; height: 14px; margin-right: -12px } /* no gap, so the ten colours join up */
+.legend > i:last-of-type { margin-right: 0 }
+.legend span i {
+  display: inline-block; width: 12px; height: 12px; margin-right: 6px;
+  border: 1px solid var(--ink); vertical-align: -1px;
+}
+.legend .plain { min-height: 32px; margin-left: auto }
 
 .played { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); column-gap: 16px }
 .played button {
