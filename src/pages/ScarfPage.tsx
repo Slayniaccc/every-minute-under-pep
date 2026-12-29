@@ -4,7 +4,7 @@ import { cupText } from "../lib/cups";
 import {
   describe, firstTeamShare, formatDate, number, percent, place, plural, seasonLink, together,
 } from "../lib/data";
-import { ColourKey, HowToRead } from "./Guide";
+import { GuideDialog } from "./Guide";
 import { useRedraw } from "../lib/hooks";
 import { momentsAt } from "../lib/moments";
 import { arrival, departure, moveText } from "../lib/profiles";
@@ -45,6 +45,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   const [index, setIndex] = useState(0);
   const [highlight, setHighlight] = useState<Highlight>(() => fromSlug(data, players));
   const [sharing, setSharing] = useState(false);
+  const [guide, setGuide] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const needle = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -93,10 +94,15 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   const focusSlider = () => panel.current!.querySelector("input")!.focus({ preventScroll: true });
   // The button that ends it goes away, so the slider that comes back takes the focus.
   const endStory = () => { flushSync(() => show(null)); focusSlider(); };
-  /** For buttons above and below the scarf. The focus goes along, or the next Tab would jump back to the button. */
+  /** For the guide, and the buttons below the scarf. The focus goes along, or the next Tab would jump back to the button. */
   const visit = (match: number, player?: string) => {
     flushSync(() => { goTo(match); if (player) follow(player); });
     focusSlider();
+  };
+  /** A colour chosen in the guide, from the first match it is in. */
+  const showColour: Show = h => {
+    if (h?.kind === "season") visit(data.matches.findIndex(m => m.season === h.n));
+    show(h); // last, because leaving a story clears what is lit
   };
   const pick = (id: string) => {
     const already = highlight?.kind === "player" && highlight.id === id && !highlight.other;
@@ -136,24 +142,16 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
   return <main>
     <section className="wrap intro">
       <p className="lead">
-        All {data.matches.length} of Man City’s league matches under Pep Guardiola, knitted into one scarf. Each row is a match,
-        and each stretch of yarn is a player, as wide as the minutes he played.
+        All {data.matches.length} of Man City’s league matches under Pep Guardiola, knitted into one scarf. Each row is a match.
+        Each stretch of yarn is a player, coloured by the season he arrived.
       </p>
+      <div className="ramp" aria-hidden="true">
+        <span>{data.seasons[0].name}</span>{YARN.map(y => <i key={y.name} style={{ background: y.yarn }} />)}<span>{data.seasons.at(-1)!.name}</span>
+      </div>
       <div className="actions">
         <button className="main" onClick={story.start}><Icon name="play" />Play the story</button>
-        <button onClick={() => visit(0)}>Go to the scarf</button>
-        <a className="button" href="#seasons">Season by season</a>
-        <a className="button" href="#players">All players</a>
+        <button onClick={() => setGuide(true)}>How to read this</button>
       </div>
-      <h2 id="key">What the colours mean</h2>
-      <p>
-        Colour tells you when a player arrived, not his position or how good he was. Everyone keeps the colour of his first league
-        season under Pep, for as long as he stays. So as the scarf runs from dark claret to sky blue, you’re watching the old team
-        leave and a new one come in.
-      </p>
-      <ColourKey data={data} highlight={highlight} show={show} />
-      <p className="note">Tap a colour to light it up on the scarf. Tap the band after a season for its full story.</p>
-      <HowToRead data={data} goTo={visit} />
     </section>
 
     <section className="stage" aria-label="The scarf">
@@ -175,6 +173,7 @@ export function ScarfPage({ data, players, start }: { data: Data; players: strin
     </section>
 
     <Summary data={data} pick={id => visit(data.players.get(id)!.first, id)} />
+    {guide && <GuideDialog data={data} highlight={highlight} show={showColour} goTo={visit} close={() => setGuide(false)} />}
     {sharing && highlight?.kind === "player" &&
       <ShareDialog data={data} picked={highlight} slug={slug} close={() => setSharing(false)} />}
   </main>;

@@ -71,6 +71,16 @@ button { cursor: pointer }
 .button { text-decoration: none }
 .actions .main { border-color: var(--deep); background: var(--deep); color: #fff }
 
+/* Windows */
+dialog {
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(20 0 8 / .7) }
+
 /* Menu and footer */
 .menu, footer { background: var(--deep); color: #fff }
 .menu .wrap { display: flex; gap: clamp(18px, 6vw, 28px) }

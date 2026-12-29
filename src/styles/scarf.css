@@ -1,9 +1,20 @@
-/* The scarf page: intro, colour key, sample row, needle, match panel and summary. */
+/* The scarf page: intro, guide window, needle, match panel and summary. */
 :root { --panel: clamp(270px, 44svh, 350px) } /* height of the match panel along the bottom */
 
-/* Intro and colour key */
-.intro { display: grid; gap: 14px; padding-block: 24px 40px }
-.intro h2 { margin-top: 8px; font-size: 1.2rem }
+.intro { display: grid; gap: 14px; padding-block: 18px 22px }
+.ramp { display: flex; align-items: center; max-width: 460px; font: 600 .95rem var(--display) }
+.ramp i { flex: 1; height: 16px }
+.ramp span:first-child { margin-right: 10px }
+.ramp span:last-child { margin-left: 10px }
+
+/* The guide window: colour key and sample row */
+.guide { width: min(760px, calc(100vw - 24px)); overscroll-behavior: contain }
+.guide > div { display: grid; gap: 14px; padding: 16px }
+.guide .head {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: -16px -16px 0; padding: 12px 16px; background: var(--bg);
+}
 
 .key { display: grid; border-bottom: 1px solid var(--line) }
 .key button {
@@ -25,8 +36,7 @@
 .key button:hover strong { text-decoration: underline; text-underline-offset: 3px }
 
 /* How to read a row */
-.sample { display: grid; gap: 12px; margin-top: 26px }
-.sample h2 { margin-top: 0 }
+.sample { display: grid; gap: 12px; margin-top: 12px }
 .big-row { position: relative; display: flex; height: 64px; padding-right: 16px }
 .big-row button {
   flex: none; height: 64px; padding: 0; border: 0; border-right: 1px solid var(--bg);
@@ -171,7 +181,7 @@
   .now h2 { font-size: 1.15rem; white-space: normal } /* room for Wolverhampton Wanderers */
 }
 @media (min-width: 700px) {
-  .intro { padding-block: 32px 48px }
+  .intro { padding-block: 24px 28px }
 }
 @media (min-width: 960px) {
   :root { --panel: 0px } /* the panel moves to the right, so the needle has the whole height */

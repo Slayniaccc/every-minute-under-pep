@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FULL_MATCH, formatDate, plural } from "../lib/data";
 import { YARN, stretches } from "../lib/scarf";
 import type { Data, Highlight, Match } from "../lib/types";
@@ -80,4 +80,32 @@ export function HowToRead({ data, goTo }: { data: Data; goTo: (match: number) =>
     </dl>
     <p><button className="plain" onClick={() => goTo(index)}>Find this row on the scarf</button></p>
   </div>;
+}
+
+/** Everything needed to read the scarf, in a window, so the scarf itself can come first on the page. */
+export function GuideDialog({ data, highlight, show, goTo, close }:
+  { data: Data; highlight: Highlight; show: (h: Highlight) => void; goTo: (match: number) => void; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => dialog.current!.showModal(), []);
+  // Closed first, because that gives the focus back to the button that opened it.
+  const leave = (then: () => void) => { dialog.current!.close(); then(); };
+
+  // The padding is on the inner box, so a click on the dialog itself is a click outside it.
+  return <dialog ref={dialog} className="guide" aria-labelledby="key" onClose={close}
+    onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+    <div>
+      <div className="head">
+        <h2 id="key">What the colours mean</h2>
+        <button className="button" onClick={() => dialog.current!.close()}>Close</button>
+      </div>
+      <p>
+        Colour tells you when a player arrived, not his position or how good he was. Everyone keeps the colour of his first league
+        season under Pep. As the scarf runs from dark claret to sky blue, you’re watching the old team leave and a new one come in.
+      </p>
+      <ColourKey data={data} highlight={highlight} show={h => leave(() => show(h))} />
+      <p className="note">Tap a colour to light it up on the scarf.</p>
+      <HowToRead data={data} goTo={match => leave(() => goTo(match))} />
+      <p className="note">Tap the dark band after a season for its full story.</p>
+    </div>
+  </dialog>;
 }
